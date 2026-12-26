@@ -1,0 +1,3544 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-game="cbtis011-caos-leyendas" data-edition="hermosillo-v8-unified" data-acts="5">
+<head>
+  <!-- ========================================================================
+       CBTIS 011: CAOS Y LEYENDAS DEL PLANTEL — INDEX.HTML (EDICIÓN UNIFICADA v8)
+       PARTE 1 DE 2: METADATOS, CSS CRÍTICO NO DUPLICADO, CAPAS VFX/DIAGNÓSTICO,
+                     MOTOR CINEMATOGRÁFICO, HUD 5 ACTOS, JEFES Y CONTROLES MÓVIL
+       ========================================================================
+       Cambios clave en v8:
+       - Eliminado bloque <style> que duplicaba reglas ya presentes en styles.css.
+       - Restaurado #btn-help para evitar errores null en main.js.
+       - Añadidos: #ctrl-lock-badge (Ctrl Pointer Lock), #damage-dir-ring (4 ejes),
+         #boss-stagger-wrap (barra de postura), cooldowns visuales en todos los poderes,
+         #mobile-drive-controls + #mobile-cam-zone, #act-tracker-strip (5 Actos),
+         pre-declaración limpia de capas de cine/comms/glitch y respaldo WebGL/noscript.
+       ======================================================================== -->
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#7b1e32">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CBTIS 011">
+  <meta name="application-name" content="CBTIS 011: Caos y Leyendas del Plantel">
+  <meta name="author" content="CBTIS 011 Hermosillo Indie Studio">
+  <meta name="rating" content="general">
+  <meta name="description" content="Videojuego 3D de mundo abierto en el CBTIS 011 de Hermosillo, Sonora. Campaña unificada en 5 Actos con Jesús, Alonso, Frank y Rudolf, Plaza Dila, Billar Pro, El Centro, Inframundo, Túnel Topo y La Luna.">
+  <meta name="keywords" content="CBTIS 011, Hermosillo, Sonora, Three.js, juego 3D, mundo abierto, Plaza Dila, Electro Mateo, Hulk Rudolf, Alonso Psicópata, El Calaca, Billar Bola 8, Cohete Lunar">
+
+  <!-- Open Graph / Tarjetas Sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="CBTIS 011: Caos y Leyendas">
+  <meta property="og:title" content="CBTIS 011: Caos y Leyendas del Plantel — Edición v8">
+  <meta property="og:description" content="Campaña en 5 Actos en Hermosillo, Sonora con 4 protagonistas, jefes con barra de postura, cámara Ctrl, controles móviles contextuales y rutas secretas.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CBTIS 011: Caos y Leyendas del Plantel">
+  <meta name="twitter:description" content="Explora el plantel, Plaza Dila, Plaza Zaragoza, el Inframundo, el Túnel Topo y La Luna.">
+
+  <!-- Favicon SVG Institucional Guinda y Dorado -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23b82948'/%3E%3Cstop offset='100%25' stop-color='%23380814'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4 L56 14 V34 C56 48 44 56 32 60 C20 56 8 48 8 34 V14 Z' fill='url(%23g)' stroke='%23ffd166' stroke-width='3.5'/%3E%3Ctext x='32' y='40' font-family='Arial Black, sans-serif' font-size='21' font-weight='900' text-anchor='middle' fill='%23ffd166'%3E011%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23450b18'/%3E%3Cpath d='M90 18 L152 44 V96 C152 132 124 152 90 164 C56 152 28 132 28 96 V44 Z' fill='%237b1e32' stroke='%23ffd166' stroke-width='8'/%3E%3Ctext x='90' y='112' font-family='Arial Black, sans-serif' font-size='56' font-weight='900' text-anchor='middle' fill='%23ffd166'%3E011%3C/text%3E%3C/svg%3E">
+
+  <title>CBTIS 011: Caos y Leyendas del Plantel — Edición Unificada v8</title>
+
+  <!-- Fuentes Web -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Preload de la hoja de estilos maestra -->
+  <link rel="preload" href="styles.css" as="style">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Motor 3D Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- ========================================================================
+       CSS CRÍTICO Y COMPONENTES NUEVOS v8 (CERO DUPLICADOS CON styles.css)
+       ======================================================================== -->
+  <style id="v8-critical-and-new-ui">
+    /* --- 1. Respaldo crítico inicial antes de que termine de pintar styles.css --- */
+    html, body {
+      background-color: #07050c;
+      color: #fff8ec;
+    }
+
+    #boot-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .boot-stage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: min(86vw, 440px);
+      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      letter-spacing: 0.35px;
+    }
+
+    .boot-stage-row #boot-pct-label {
+      color: #ffd166;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .boot-checks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(74px, 1fr));
+      gap: 6px;
+      width: min(90vw, 460px);
+      margin-top: 12px;
+    }
+
+    .boot-check-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 248, 236, 0.14);
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #94a3b8;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .boot-check-chip.ready {
+      background: rgba(6, 214, 160, 0.16);
+      border-color: rgba(6, 214, 160, 0.58);
+      color: #ccfcee;
+    }
+
+    .boot-check-chip.fail {
+      background: rgba(230, 57, 70, 0.22);
+      border-color: rgba(230, 57, 70, 0.72);
+      color: #ffd6da;
+    }
+
+    /* --- 2. Indicador Direccional de Daño Recibido (4 Cuadrantes SVG) --- */
+    #damage-dir-ring {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(56vw, 340px);
+      height: min(56vw, 340px);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 26;
+      opacity: 1;
+    }
+
+    #damage-dir-ring .dmg-arc {
+      fill: none;
+      stroke: #e63946;
+      stroke-width: 10;
+      stroke-linecap: round;
+      opacity: 0;
+      filter: drop-shadow(0 0 10px rgba(230, 57, 70, 0.9));
+      transition: opacity 0.22s ease-out;
+    }
+
+    #damage-dir-ring .dmg-arc.active {
+      opacity: 0.92;
+      transition: opacity 0.05s linear;
+    }
+
+    /* --- 3. Píldora de Bloqueo de Cámara (Ctrl Pointer Lock en PC) --- */
+    #ctrl-lock-badge {
+      position: absolute;
+      top: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 23;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(14, 11, 24, 0.84);
+      border: 1px solid rgba(255, 248, 236, 0.2);
+      color: #cbd5e1;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      pointer-events: none;
+      opacity: 0.82;
+      transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    body.pointer-locked #ctrl-lock-badge {
+      background: rgba(6, 214, 160, 0.22);
+      border-color: rgba(6, 214, 160, 0.72);
+      color: #ccfcee;
+      opacity: 1;
+    }
+
+    body.cinematic-mode #ctrl-lock-badge,
+    body.photo-mode #ctrl-lock-badge,
+    body.modal-open #ctrl-lock-badge,
+    body.dialogue-open #ctrl-lock-badge {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* --- 4. Overlay de Glitch y Respaldo de Error WebGL / Runtime --- */
+    #fx-glitch-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 54;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.08s linear;
+      mix-blend-mode: screen;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 0, 76, 0.18) 0px,
+        rgba(0, 245, 212, 0.18) 3px,
+        transparent 6px
+      );
+    }
+
+    body.reduce-flash #fx-glitch-overlay,
+    body.reduce-flash #near-miss-flash,
+    body.reduce-flash #cine-flash {
+      opacity: 0 !important;
+      animation: none !important;
+    }
+
+    #runtime-error-toast {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 115;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: min(94vw, 620px);
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: rgba(55, 6, 23, 0.96);
+      border: 1.5px solid #ff9ea8;
+      color: #fff8ec;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    #runtime-error-toast.show {
+      display: flex;
+    }
+
+    #webgl-error-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 30%, #2e0610 0%, #07050c 72%);
+    }
+
+    #webgl-error-overlay.open {
+      display: flex;
+    }
+
+    .webgl-error-card {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(18, 14, 28, 0.96);
+      border: 2px solid #ffd166;
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    /* --- 5. Rastreador Visual de los 5 Actos dentro de #quest-card --- */
+    .act-tracker-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 5px 0 6px;
+    }
+
+    .act-step-dot {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 248, 236, 0.12);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .act-step-dot.done {
+      background: linear-gradient(90deg, #00b887, #06d6a0);
+      border-color: #ccfcee;
+    }
+
+    .act-step-dot.current {
+      background: linear-gradient(90deg, #f4a261, #ffd166);
+      border-color: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 209, 102, 0.72);
+    }
+
+    /* --- 6. Barra de Postura / Aturdimiento de Jefes (#boss-stagger-wrap) --- */
+    .boss-header-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    #boss-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(230, 57, 70, 0.28);
+      border: 1px solid rgba(255, 209, 102, 0.6);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    #boss-stagger-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    #boss-stagger-wrap .stagger-label {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.58rem;
+      font-weight: 800;
+      color: #ffe694;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .boss-stagger-bg {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(255, 209, 102, 0.28);
+    }
+
+    #boss-stagger-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4cc9f0 0%, #ffd166 72%, #ffffff 100%);
+      transition: width 0.14s ease-out;
+    }
+
+    #boss-stagger-fill.broken {
+      background: linear-gradient(90deg, #ff5400, #ffd166);
+      box-shadow: 0 0 12px #ffd166;
+    }
+
+    /* --- 7. Indicador de Estado de Recarga Real en #power-cooldowns-bar --- */
+    .power-cd-slot .pcd-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 5, 14, 0.72);
+      transform-origin: bottom center;
+      transform: scaleY(0);
+      pointer-events: none;
+      transition: transform 0.1s linear;
+    }
+
+    .power-cd-slot .pcd-sec {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px #000000;
+      pointer-events: none;
+    }
+
+    .power-cd-slot.cooling .pcd-sec {
+      display: flex;
+    }
+
+    .power-cd-slot.locked-power {
+      opacity: 0.26;
+      filter: grayscale(1);
+    }
+
+    /* --- 8. Zona de Cámara Táctil y Controles de Conducción Móvil --- */
+    #mobile-cam-zone {
+      position: absolute;
+      top: 120px;
+      right: 0;
+      width: 52vw;
+      height: 52vh;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    #mobile-drive-controls {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 17;
+    }
+
+    body.driving-mode #mobile-drive-controls {
+      display: block;
+    }
+
+    body.driving-mode #joystick-zone,
+    body.driving-mode #mobile-btns,
+    body.driving-mode #weapon-bar,
+    body.driving-mode #power-cooldowns-bar {
+      display: none !important;
+    }
+
+    .drive-pad-left,
+    .drive-pad-right {
+      position: absolute;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      pointer-events: auto;
+    }
+
+    .drive-pad-left {
+      left: calc(16px + env(safe-area-inset-left, 0px));
+    }
+
+    .drive-pad-right {
+      right: calc(16px + env(safe-area-inset-right, 0px));
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .drive-btn-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mob-drive-btn {
+      min-width: 56px;
+      height: 56px;
+      padding: 0 12px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 248, 236, 0.55);
+      background: rgba(18, 15, 30, 0.88);
+      color: #fff8ec;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52);
+      touch-action: manipulation;
+    }
+
+    .mob-drive-btn:active {
+      transform: scale(0.91);
+      filter: brightness(1.18);
+    }
+
+    .mob-drive-btn.gas {
+      height: 70px;
+      min-width: 66px;
+      background: linear-gradient(180deg, #06d6a0, #008f69);
+      color: #13111c;
+      border-color: #ffffff;
+    }
+
+    .mob-drive-btn.brake {
+      height: 58px;
+      background: linear-gradient(180deg, #e63946, #9d0208);
+      border-color: #ffd6da;
+    }
+
+    .mob-drive-btn.nitro {
+      background: linear-gradient(135deg, #0077b6, #00f5ff);
+      color: #0b0914;
+      border-color: #ffffff;
+    }
+
+    .mob-drive-btn.emp {
+      background: linear-gradient(135deg, #5a189a, #9b5de5);
+      border-color: #ffd166;
+    }
+
+    /* En monitores de escritorio sin pantalla táctil, mantener pedales discretos */
+    @media (min-width: 920px) and (hover: hover) and (pointer: fine) {
+      #mobile-drive-controls {
+        opacity: 0.16;
+        transition: opacity 0.2s ease;
+      }
+      #mobile-drive-controls:hover {
+        opacity: 0.94;
+      }
+    }
+
+    /* --- 9. Pila de Notificaciones de Premio Variable (#reward-burst-stack) --- */
+    #reward-burst-stack {
+      position: fixed;
+      top: 158px;
+      right: 16px;
+      z-index: 38;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      pointer-events: none;
+    }
+
+    .reward-burst-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.96), rgba(244, 162, 97, 0.96));
+      color: #13111c;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(255, 209, 102, 0.45);
+      border: 1.5px solid #ffffff;
+      animation: rewardPillPop 2.4s ease forwards;
+    }
+
+    @keyframes rewardPillPop {
+      0% { opacity: 0; transform: translateX(22px) scale(0.84); }
+      14% { opacity: 1; transform: translateX(0) scale(1.04); }
+      78% { opacity: 1; transform: translateX(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-14px) scale(0.92); }
+    }
+
+    /* --- 10. Barra de Respaldo JSON, Mezclador de Audio y Mapa de Coleccionables --- */
+    #save-io-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(76, 201, 240, 0.08);
+      border: 1px dashed rgba(76, 201, 240, 0.45);
+    }
+
+    .audio-mixer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mixer-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 248, 236, 0.12);
+    }
+
+    .mixer-slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #ffd166;
+    }
+
+    .collect-checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .collect-pill-card {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 209, 102, 0.25);
+      text-align: center;
+    }
+
+    .collect-pill-card .val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: #ffd166;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .collect-pill-card .lbl {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* --- 11. Modal de Confirmación en 2 Pasos (#confirm-modal) --- */
+    #confirm-modal {
+      z-index: 95;
+    }
+
+    #confirm-modal .modal-box {
+      max-width: 420px;
+      text-align: center;
+    }
+
+    /* --- 12. Estado Extra de Auto (marcha y HP dentro del HUD nuevo) --- */
+    .car-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+
+    #car-gear-badge {
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: rgba(255, 209, 102, 0.2);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      color: #ffd166;
+    }
+
+    .car-hp-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    #car-hp-hud-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #9d0208, #e63946, #ff6b78);
+      transition: width 0.12s ease;
+    }
+
+    /* --- 13. Efectos de Pausa y Accesibilidad --- */
+    body.paused-modal #three-canvas {
+      filter: blur(2.2px) brightness(0.75);
+      transition: filter 0.18s ease;
+    }
+
+    #car-hud-hint-legacy-guard {
+      display: none !important;
+    }
+
+    @media (max-width: 680px) {
+      #ctrl-lock-badge,
+      #reward-burst-stack {
+        display: none !important;
+      }
+      .boot-checks-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      #boss-stagger-wrap {
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body class="char-jesus weather-day" data-act="1">
+
+<!-- Región invisible para lectores de pantalla -->
+<div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Respaldo cuando JavaScript está deshabilitado -->
+<noscript>
+  <div style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:28px;background:#1a0309;color:#fff8ec;font-family:system-ui,sans-serif;text-align:center;">
+    <div style="max-width:480px;border:2px solid #ffd166;border-radius:20px;padding:24px;background:#0f0105;">
+      <h1 style="color:#ffd166;margin-bottom:10px;">JavaScript requerido</h1>
+      <p style="line-height:1.5;color:#e2e8f0;">
+        <strong>CBTIS 011: Caos y Leyendas del Plantel</strong> necesita JavaScript habilitado y soporte WebGL para renderizar el campus en 3D. Actívalo en tu navegador y recarga la página.
+      </p>
+    </div>
+  </div>
+</noscript>
+
+<!-- Respaldo en caso de fallo de WebGL o carga de Three.js -->
+<div id="webgl-error-overlay" role="alertdialog" aria-modal="true" aria-labelledby="webgl-err-title">
+  <div class="webgl-error-card">
+    <div style="font-size:2.4rem;margin-bottom:8px;">⚠️</div>
+    <h2 id="webgl-err-title" style="font-family:'Fredoka',sans-serif;color:#ffd166;margin-bottom:8px;">No se pudo iniciar el motor 3D</h2>
+    <p id="webgl-err-detail" style="font-size:0.84rem;color:#cbd5e1;line-height:1.5;margin-bottom:14px;">
+      Tu navegador bloqueó WebGL o no pudo cargar Three.js desde la red. Revisa tu conexión o activa la aceleración por hardware.
+    </p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button class="choice-btn accent" type="button" onclick="location.reload()">🔄 Recargar juego</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     PANTALLA DE CARGA INICIAL (#boot-splash) CON ESCUDO Y CHECKLIST REAL
+     ========================================================================== -->
+<div id="boot-splash" role="status" aria-live="polite" aria-label="Cargando CBTIS 011">
+  <div class="boot-crest-wrap" aria-hidden="true">
+    <svg viewBox="0 0 120 120" width="118" height="118" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="crestGuinda" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#b82948"/>
+          <stop offset="55%" stop-color="#7b1e32"/>
+          <stop offset="100%" stop-color="#380814"/>
+        </linearGradient>
+        <linearGradient id="crestGold" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fff4c2"/>
+          <stop offset="55%" stop-color="#ffd166"/>
+          <stop offset="100%" stop-color="#d97c29"/>
+        </linearGradient>
+      </defs>
+      <path d="M60 6 L108 24 V60 C108 88 86 104 60 114 C34 104 12 88 12 60 V24 Z" fill="url(#crestGuinda)" stroke="url(#crestGold)" stroke-width="5"/>
+      <path d="M60 15 L99 30 V59 C99 81 81 95 60 104 C39 95 21 81 21 59 V30 Z" fill="none" stroke="rgba(255,209,102,0.42)" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="60" y="45" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff8ec" letter-spacing="2">CBTIS</text>
+      <text x="60" y="79" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-size="36" font-weight="700" fill="url(#crestGold)">011</text>
+      <text x="60" y="96" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="8.5" font-weight="900" fill="#ffadad" letter-spacing="1.4">HERMOSILLO</text>
+    </svg>
+  </div>
+
+  <div class="boot-title">CBTIS 011: CAOS Y LEYENDAS</div>
+  <div class="boot-sub">Hermosillo, Sonora • Edición Unificada v8 • 5 Actos</div>
+
+  <div class="boot-stage-row">
+    <span id="boot-stage-label">Preparando motor 3D...</span>
+    <span id="boot-pct-label">10%</span>
+  </div>
+  <div class="boot-progress-track">
+    <div class="boot-progress-fill" id="boot-progress-fill"></div>
+  </div>
+
+  <div class="boot-tip-box" id="boot-tip-text">
+    <b>CONSEJO DEL PLANTEL:</b> Presiona <b>L</b> para abrir el <b>Celular 011</b> (5 Actos, Guardado con respaldo JSON, Talentos, Mapa y Bestiario).
+  </div>
+
+  <!-- Verificador real de carga de módulos JS -->
+  <div class="boot-checks-grid" aria-label="Estado de módulos">
+    <span class="boot-check-chip" id="chk-three">● 3D</span>
+    <span class="boot-check-chip" id="chk-audio">● Audio</span>
+    <span class="boot-check-chip" id="chk-mapa">● Mapa</span>
+    <span class="boot-check-chip" id="chk-pers">● Elenco</span>
+    <span class="boot-check-chip" id="chk-cine">● Cine</span>
+    <span class="boot-check-chip" id="chk-main">● Motor</span>
+    <span class="boot-check-chip" id="chk-u10">● Extras</span>
+    <span class="boot-check-chip" id="chk-ui">● UI v8</span>
+  </div>
+</div>
+
+<!-- Toast de diagnóstico discreto en caso de error JS en tiempo de ejecución -->
+<div id="runtime-error-toast" role="alert">
+  <span>⚠️</span>
+  <span id="runtime-error-text" style="flex:1;">Error detectado en consola.</span>
+  <button type="button" id="btn-dismiss-runtime-err" style="background:rgba(255,255,255,0.16);padding:2px 8px;border-radius:6px;cursor:pointer;font-weight:800;">OK</button>
+</div>
+
+<!-- ==========================================================================
+     CONTENEDOR PRINCIPAL DEL VIDEOJUEGO (#game-container)
+     ========================================================================== -->
+<div id="game-container">
+  <!-- Canvas Principal WebGL (Three.js r128) -->
+  <canvas id="three-canvas" tabindex="0" aria-label="Escenario 3D del CBTIS 011"></canvas>
+
+  <!-- Capas de Psicología y Feedback Táctil (Tensión → Alivio → Recompensa) -->
+  <div id="vignette-danger" aria-hidden="true"></div>
+  <div id="near-miss-flash" aria-hidden="true"></div>
+  <div id="perfect-dodge-banner" aria-hidden="true">⚡ ¡ESQUIVE PERFECTO!</div>
+  <div id="fx-glitch-overlay" aria-hidden="true"></div>
+
+  <!-- Indicador Direccional de Daño Recibido (4 Ejes) -->
+  <svg id="damage-dir-ring" viewBox="0 0 200 200" aria-hidden="true">
+    <path id="dmg-arc-top" class="dmg-arc" d="M 62 20 A 84 84 0 0 1 138 20"/>
+    <path id="dmg-arc-right" class="dmg-arc" d="M 180 62 A 84 84 0 0 1 180 138"/>
+    <path id="dmg-arc-bottom" class="dmg-arc" d="M 138 180 A 84 84 0 0 1 62 180"/>
+    <path id="dmg-arc-left" class="dmg-arc" d="M 20 138 A 84 84 0 0 1 20 62"/>
+  </svg>
+
+  <!-- Hit-Marker Central -->
+  <div id="hit-marker" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+      <line x1="3" y1="3" x2="8" y2="8"/>
+      <line x1="21" y1="3" x2="16" y2="8"/>
+      <line x1="3" y1="21" x2="8" y2="16"/>
+      <line x1="21" y1="21" x2="16" y2="16"/>
+    </svg>
+  </div>
+
+  <!-- Pila de Bonos Sorpresa / Recompensa Variable -->
+  <div id="reward-burst-stack" aria-hidden="true"></div>
+
+  <!-- Capa 2D para Números de Daño, Críticos y Burbujas 3D -->
+  <div id="floating-layer" aria-hidden="true"></div>
+
+  <!-- Retícula Táctica (1ra Persona / Apuntado / Torretas) -->
+  <div id="reticle-crosshair" aria-hidden="true"></div>
+
+  <!-- Transición Visual de Portales y Dimensiones -->
+  <div id="portal-transition" aria-hidden="true"></div>
+
+  <!-- Overlay Especial de Poder Definitivo KAMEJA -->
+  <div id="kameja-overlay" aria-hidden="true">
+    <div class="kameja-text-banner">¡KA-ME-HA-ME-HAAA!</div>
+  </div>
+
+  <!-- Banner de Corrupción BSOD (Alonso Psicópata — Acto V) -->
+  <div id="fx-bsod-banner" role="alert" aria-live="assertive">
+    ⚠️ ERROR CRÍTICO: ALONSO_RANKED_72H.EXE HA CORROMPIDO EL SERVIDOR DEL 011
+  </div>
+
+  <!-- Círculo Crítico Interactivo QTE (#qte-overlay) -->
+  <div id="qte-overlay" title="¡CLIC O TECLA Q PARA CRÍTICO!" role="button" tabindex="0" aria-label="Golpe crítico QTE">
+    <div class="qte-ring-outer" id="qte-ring"></div>
+    <div class="qte-core">
+      <span>¡CRÍTICO!</span>
+      <span style="font-size:0.6rem;">[CLICK / Q]</span>
+    </div>
+  </div>
+
+  <!-- Aviso de Modo Foto (Tecla P) -->
+  <div id="photo-hint">📷 MODO FOTO — Presiona P para volver</div>
+
+  <!-- Capas Pre-Declaradas del Director Cinematográfico (Evita creación dinámica tardía) -->
+  <div id="cine-vignette" aria-hidden="true"></div>
+  <div id="cine-flash" aria-hidden="true"></div>
+  <div id="cine-top" class="cine-bar" aria-hidden="true"></div>
+  <div id="cine-bottom" class="cine-bar" aria-hidden="true"></div>
+  <div id="cine-tag-badge" aria-hidden="true">PRÓLOGO</div>
+  <div id="cine-chapter-card" aria-hidden="true">
+    <div id="cine-chapter-sub">CAPÍTULO</div>
+    <div id="cine-chapter-main">CBTIS 011</div>
+  </div>
+  <div id="cine-speaker-pill" aria-hidden="true">
+    <canvas id="cine-speaker-canvas" width="96" height="96"></canvas>
+    <span id="cine-speaker-name">Narrador</span>
+  </div>
+  <div id="cine-ui" role="region" aria-label="Secuencia cinematográfica">
+    <div id="cine-title">CBTIS 011: CAOS Y LEYENDAS</div>
+    <div id="cine-sub-wrap">
+      <div id="cine-sub">Hermosillo, Sonora...</div>
+      <button id="btn-skip-cine" type="button">Saltar [Espacio]</button>
+    </div>
+  </div>
+  <div id="cine-progress-wrap" aria-hidden="true">
+    <div id="cine-progress-fill"></div>
+  </div>
+
+  <!-- Comunicaciones en Vivo Durante Combate (Pre-declarado) -->
+  <div id="live-comms-box" role="status" aria-live="polite">
+    <canvas id="live-comms-canvas" width="96" height="96"></canvas>
+    <div>
+      <div id="live-comms-name">Jesús</div>
+      <div id="live-comms-text">¡A darle con todo!</div>
+    </div>
+  </div>
+
+  <!-- Toast de Logro Desbloqueado -->
+  <div id="ach-toast" role="status" aria-live="polite">
+    <div id="ach-icon">🏆</div>
+    <div>
+      <div style="font-size:0.62rem;font-weight:900;letter-spacing:1.1px;color:#ffd166;text-transform:uppercase;">¡Logro Desbloqueado!</div>
+      <div id="ach-title">Leyenda del 011</div>
+      <div id="ach-desc">Completaste una hazaña legendaria en Hermosillo.</div>
+    </div>
+  </div>
+
+  <!-- Altavoz Escolar del Plantel -->
+  <div id="pa-banner" role="status" aria-live="polite">
+    <span id="pa-banner-txt">Atención alumnos del CBTIS 011: mantengan el orden en los pasillos guindas.</span>
+  </div>
+
+  <!-- ========================================================================
+       INTERFAZ EN JUEGO (HUD UNIFICADO v8)
+       ======================================================================== -->
+  <div id="hud">
+
+    <!-- Monitor de Rendimiento en Vivo (Sincronizado desde el bucle único de main.js) -->
+    <div id="perf-monitor" aria-hidden="true">
+      <span class="perf-dot" id="perf-dot"></span>
+      <span id="perf-fps">60 FPS</span>
+      <span>•</span>
+      <span id="perf-mode">MEDIUM</span>
+    </div>
+
+    <!-- Píldora de Bloqueo de Cámara con Ctrl (PC) -->
+    <div id="ctrl-lock-badge" aria-hidden="true">
+      <span id="ctrl-lock-dot">🖱️</span>
+      <span id="ctrl-lock-txt">CTRL: Fijar cámara</span>
+    </div>
+
+    <!-- HUD IZQUIERDO -->
+    <div id="left-hud">
+      <div class="indie-card" id="status-card">
+        <div class="zone-row">
+          <span>📍 <span id="hud-zone">Entrada Alfredo Eguiarte</span></span>
+          <span id="hud-lvl">Nv.1</span>
+        </div>
+
+        <div class="bars-wrap">
+          <div class="bar-row" title="Salud del Personaje (HP)">
+            <span aria-hidden="true">❤️</span>
+            <div class="bar-bg"><div id="hp-fill" class="bar-fill"></div></div>
+          </div>
+          <div class="bar-row" title="Escudo Titán / Defensa Activa">
+            <span aria-hidden="true">🛡️</span>
+            <div class="bar-bg"><div id="shield-fill" class="bar-fill"></div></div>
+          </div>
+          <div class="bar-row" title="Energía para Dash y Vuelo">
+            <span aria-hidden="true">⚡</span>
+            <div class="bar-bg"><div id="dash-fill" class="bar-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="xp-mini-track" title="Experiencia hacia el siguiente nivel">
+          <div id="xp-fill"></div>
+        </div>
+
+        <div class="counters-row">
+          <span class="chip gold" title="Dinero disponible">💵 $<span id="hud-money">150</span></span>
+          <span class="chip" title="Paquetes en mochila">📦 <span id="hud-cargo">0</span></span>
+          <span class="chip" title="Secretos descubiertos">🥚 <span id="hud-eggs">0/28</span></span>
+          <span class="chip" title="Canastas encestadas">🏀 <span id="hud-baskets">0</span></span>
+          <span class="chip" title="Puntos en Voleibol 2v2">🏐 <span id="hud-volley">0</span></span>
+          <span class="chip" id="hud-pranks-chip" style="display:none;" title="Travesuras">🎭 <span id="hud-pranks">0/5</span></span>
+          <span class="chip power" id="hud-power-badge" style="display:none;" title="Rayo Cósmico y Vuelo (X)">⚡ Cósmico</span>
+          <span class="chip hell" id="hud-hell-badge" style="display:none;" title="Onda Infernal (V)">🔥 Infernal</span>
+          <span class="chip power" id="hud-chrono-badge" style="display:none;" title="Crono-Congelación (Z)">⏳ Crono-Z</span>
+          <span class="chip kameja" id="hud-kameja-badge" style="display:none;" title="Técnica Definitiva lista">🔵 Kameja</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Misión Activa + Rastreador Visual de los 5 Actos -->
+      <div class="indie-card" id="quest-card">
+        <div class="quest-head" id="quest-toggle" role="button" tabindex="0" aria-expanded="true">
+          <span>⭐ Misión Activa</span>
+          <span id="quest-arrow">▾</span>
+        </div>
+        <div id="quest-body">
+          <div id="quest-chapter">ACTO I • LUNES EN EL 011</div>
+          <div class="act-tracker-strip" id="act-tracker-strip" title="Progreso de los 5 Actos de la Campaña">
+            <span class="act-step-dot current" id="act-dot-1" title="Acto I: Lunes en el 011 (Fer)"></span>
+            <span class="act-step-dot" id="act-dot-2" title="Acto II: Sabotaje Lab 102 (Hulk Rudolf)"></span>
+            <span class="act-step-dot" id="act-dot-3" title="Acto III: Cortocircuito (Electro Mateo)"></span>
+            <span class="act-step-dot" id="act-dot-4" title="Acto IV: Fuga e Inframundo"></span>
+            <span class="act-step-dot" id="act-dot-5" title="Acto V: La Verdad del Servidor (Alonso)"></span>
+          </div>
+          <div class="quest-title" id="quest-title">1. Reúne las 4 Pistas del Expediente</div>
+          <div id="quest-desc">Habla con Andrés, Kike, Izak y Roque Enroque en el campus para descubrir qué pasó en Dirección.</div>
+          <div class="quest-dist" id="quest-dist">Objetivo a --m</div>
+        </div>
+      </div>
+
+      <!-- Soundtrack Dinámico, Ecualizador y Reputación -->
+      <div class="indie-card" id="music-pill">
+        <span>
+          <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="hud-track">Exploración Chill (Lo-Fi Sonora)</span>
+        </span>
+        <span id="hud-rep">Rep: 0</span>
+      </div>
+
+      <!-- Reloj Escolar Hermosillo y Temperatura -->
+      <div class="indie-card" id="school-clock-pill" title="Clic para alternar ciclo Día/Noche automático">
+        <span id="clock-time-txt">🕒 09:30 AM • 39°C</span>
+        <span id="clock-mode-txt">MANUAL</span>
+      </div>
+
+      <!-- Feed Compacto de Sucesos -->
+      <div id="mini-activity-feed" aria-live="polite">
+        <div class="activity-entry">🏫 Bienvenido al CBTIS 011 — Pulsa <b>L</b> (Celular), <b>Ctrl</b> (Fijar cámara) o <b>Esc</b> (Pausa).</div>
+      </div>
+    </div>
+
+    <!-- BRÚJULA INTUITIVA SUPERIOR Y COMBO -->
+    <div id="intuitive-guide-hud" aria-hidden="true">
+      <span class="guide-arrow-indicator" id="guide-arrow-icon">➤</span>
+      <span class="guide-label-text" id="guide-label-text">Sigue el objetivo activo</span>
+      <span class="guide-meters-pill" id="guide-meters-pill">--m</span>
+    </div>
+
+    <div id="combo-pill">
+      <span id="style-rank-badge">D</span>
+      <span>🔥 COMBO x<span id="combo-val">0</span></span>
+    </div>
+
+    <!-- BARRAS DE EVENTOS EN VIVO -->
+    <div id="emergency-hud" role="alert">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-family:'Fredoka',sans-serif;font-size:0.86rem;color:#ffd166;">
+        <span>🔥 ¡SABOTAJE EN LAB 102! RESCATA A TODOS</span>
+        <span id="em-timer">60.0s</span>
+      </div>
+      <div style="font-size:0.74rem;color:#fff;" id="em-status">Rescatados: 0 / 3 — Llévalos bajo el Gran Domo</div>
+    </div>
+
+    <div id="suspicion-bar-wrap" role="status">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;font-weight:900;color:#ffd166;">
+        <span id="susp-icon">🚨 PREFECTO MOTO MOTO</span>
+        <span id="susp-pct">0%</span>
+      </div>
+      <div class="bar-bg"><div id="susp-fill"></div></div>
+    </div>
+
+    <div id="backpack-op-hud" role="status">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-family:'Fredoka',sans-serif;font-size:0.86rem;color:#4cc9f0;">
+        <span id="bp-op-title">🎒 OPERACIÓN MOCHILA — FILTRO DE REVISIÓN</span>
+        <span id="bp-op-timer">45.0s</span>
+      </div>
+      <div style="font-size:0.74rem;color:#f1f5f9;" id="bp-op-desc">Revisa las mochilas sospechosas en la fila (E) o cruza el arco sin que Moto Moto detecte contrabando.</div>
+    </div>
+
+    <div id="race-hud" role="status">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-family:'Fredoka',sans-serif;font-size:0.86rem;color:#ff4d8d;">
+        <span>🏁 CARRERA POR LA PAZ (AJOLOTE ROSA)</span>
+        <span id="race-timer">55.0s</span>
+      </div>
+      <div style="font-size:0.74rem;color:#ffd166;font-weight:800;" id="race-status">Aros cruzados: 0 / 10 — ¡Corre y salta por los aros rosas!</div>
+    </div>
+
+    <div id="volley-scoreboard" aria-hidden="true">
+      <div class="volley-team squad">
+        <span>🏐 BANDA 011</span>
+        <span class="volley-score-num" id="volley-score-a">0</span>
+      </div>
+      <span class="volley-vs">VS</span>
+      <div class="volley-team rival">
+        <span class="volley-score-num" id="volley-score-b">0</span>
+        <span>RIVALES</span>
+      </div>
+    </div>
+
+    <!-- BARRA MONUMENTAL DE JEFE CON FASES, POSTURA (STAGGER) Y TELEGRAFÍA -->
+    <div id="boss-hud" role="status" aria-live="polite">
+      <div class="boss-name">
+        <span class="boss-header-left">
+          <span id="boss-icon-badge" aria-hidden="true">🥊</span>
+          <span id="boss-title">JEFE: FER (EL BULLY DE 6TO)</span>
+        </span>
+        <span id="boss-hp-txt">680 / 680</span>
+      </div>
+      <div class="boss-hp-bg"><div id="boss-hp-fill"></div></div>
+      <div id="boss-stagger-wrap" title="Cumple la mecánica del jefe o haz Esquive Perfecto para romper su postura">
+        <span class="stagger-label" id="boss-stagger-txt">POSTURA</span>
+        <div class="boss-stagger-bg"><div id="boss-stagger-fill"></div></div>
+      </div>
+      <div class="boss-phase-row" id="boss-phase-pips" aria-hidden="true">
+        <span class="boss-phase-pip active"></span>
+        <span class="boss-phase-pip"></span>
+        <span class="boss-phase-pip"></span>
+        <span class="boss-phase-pip"></span>
+      </div>
+      <div id="boss-telegraph-alert">⚠️ ¡ATAQUE PESADO EN CAMINO — ESQUIVA CON SHIFT!</div>
+      <div style="font-size:0.66rem;color:#cbd5e1;text-align:center;margin-top:2px;">
+        <b>Click/F:</b> Combo • <b>Tab:</b> Fijar • <b>Q:</b> Crítico QTE • <b>Shift:</b> Esquive Perfecto • <b>X/V/Z/O/I:</b> Poderes
+      </div>
+    </div>
+
+    <!-- HUD DERECHO (CON #btn-help RESTAURADO PARA COMPATIBILIDAD TOTAL) -->
+    <div id="right-hud">
+      <div class="btn-row" role="group" aria-label="Cambiar protagonista">
+        <button class="hud-btn active" type="button" data-switch="0" title="Jesús — El Papi God (F1)">F1 Jesús</button>
+        <button class="hud-btn" type="button" data-switch="1" title="Alonso — PC Gamer (F2)">F2 Alonso</button>
+        <button class="hud-btn" type="button" data-switch="2" title="Frank — Chill & Play 5 (F3)">F3 Frank</button>
+        <button class="hud-btn" type="button" data-switch="3" title="Rudolf — Contactos (F4)">F4 Rudolf</button>
+      </div>
+
+      <div class="btn-row" role="toolbar" aria-label="Menús principales">
+        <button class="hud-btn" type="button" id="btn-phone" title="Celular 011: 5 Actos, Guardado, Talentos, Mapa y Bestiario (L)">📱 Celular (L)</button>
+        <button class="hud-btn" type="button" id="btn-shop" title="Tienda y Mercado Negro (B)">🛒 Tienda</button>
+        <button class="hud-btn" type="button" id="btn-journal" title="Bitácora rápida (J)" style="display:none;">📖 Historia</button>
+        <button class="hud-btn" type="button" id="btn-weather" title="Cambiar clima de Hermosillo (T)">☀️ Soleado</button>
+      </div>
+
+      <div class="btn-row" role="toolbar" aria-label="Utilidades rápidas">
+        <button class="hud-btn" type="button" id="btn-cam" title="Alternar cámara 3ra/1ra persona (C)">🎥 3ra</button>
+        <button class="hud-btn" type="button" id="btn-photo" title="Modo Foto (P)">📷</button>
+        <button class="hud-btn" type="button" id="btn-unstuck" title="Destrabar personaje (R)">🧭</button>
+        <button class="hud-btn" type="button" id="btn-music" title="Silenciar o activar audio">🔊</button>
+        <button class="hud-btn" type="button" id="btn-help" title="Manual de controles (H)">❓</button>
+        <button class="hud-btn" type="button" id="btn-pause" title="Pausa y ajustes (Esc)">⏸️</button>
+      </div>
+
+      <div id="minimap-box" title="Clic para expandir o contraer el radar">
+        <canvas id="minimap-canvas" width="220" height="242"></canvas>
+        <span class="map-tag" id="minimap-zone-tag">RADAR</span>
+      </div>
+    </div>
+
+    <!-- HUD DEL AUTO DEPORTIVO V8 ARMADO -->
+    <div id="car-hud" aria-hidden="true">
+      <div class="car-speed-readout">
+        <span class="car-speed-num" id="car-speed-val">0</span>
+        <span class="car-speed-unit">KM/H • NITRO</span>
+      </div>
+      <div class="car-meta-row">
+        <span id="car-gear-badge">N</span>
+        <span id="car-hp-hud-val">Chasis 100%</span>
+      </div>
+      <div class="car-hp-track"><div id="car-hp-hud-fill"></div></div>
+      <div class="car-nitro-bar"><div class="car-nitro-fill" id="car-nitro-fill"></div></div>
+      <div class="car-turret-status">
+        <span>🔫 Torretas: Click/F</span>
+        <span id="car-emp-status">⚡ EMP: LISTO [Q]</span>
+      </div>
+    </div>
+
+    <!-- HUD DE PATINETA SKATEPARK 011 -->
+    <div id="skate-hud" aria-hidden="true">
+      <span style="font-size:0.68rem;font-weight:900;color:#ffadad;letter-spacing:1px;">🛹 COMBO SKATEPARK 011</span>
+      <span class="skate-score-val" id="skate-score-val">0 PTS</span>
+      <span id="skate-trick-hint" style="font-size:0.62rem;color:#cbd5e1;font-weight:800;">Espacio Ollie • F/Espacio x2 Truco • Shift Manual</span>
+    </div>
+
+    <!-- BARRA DE ARMAS (1–5) -->
+    <div id="weapon-bar" role="toolbar" aria-label="Selector de armas 1 a 5">
+      <div class="wep-slot selected" data-wep="0" title="Tecla 1: Puños">
+        <span class="wep-key">1</span><span class="wep-icon">👊</span><span class="wep-lbl">Puños</span>
+      </div>
+      <div class="wep-slot locked" data-wep="1" title="Tecla 2: Bat de Aluminio">
+        <span class="wep-key">2</span><span class="wep-icon">🏏</span><span class="wep-lbl">Bat</span>
+      </div>
+      <div class="wep-slot locked" data-wep="2" title="Tecla 3: Resortera">
+        <span class="wep-key">3</span><span class="wep-icon">🪃</span><span class="wep-lbl">Resortera</span>
+      </div>
+      <div class="wep-slot locked" data-wep="3" title="Tecla 4: Cañón SodaBoom">
+        <span class="wep-key">4</span><span class="wep-icon">🥤</span><span class="wep-lbl">SodaBoom</span>
+      </div>
+      <div class="wep-slot locked" data-wep="4" title="Tecla 5: Blaster Alienígena">
+        <span class="wep-key">5</span><span class="wep-icon">🔫</span><span class="wep-lbl">Blaster</span>
+      </div>
+    </div>
+
+    <!-- BARRA RÁPIDA DE PODERES CON INDICADOR REAL DE RECARGA -->
+    <div id="power-cooldowns-bar" aria-label="Atajos y recarga de poderes">
+      <button type="button" class="power-cd-slot locked-power" data-simkey="KeyX" title="Rayo Cósmico (X)">
+        ⚡<span class="pcd-mask"></span><span class="pcd-sec"></span><span class="power-cd-key">X</span>
+      </button>
+      <button type="button" class="power-cd-slot locked-power" data-simkey="KeyV" title="Onda Infernal (V)">
+        🔥<span class="pcd-mask"></span><span class="pcd-sec"></span><span class="power-cd-key">V</span>
+      </button>
+      <button type="button" class="power-cd-slot locked-power" data-simkey="KeyZ" title="Crono-Congelación (Z)">
+        ⏳<span class="pcd-mask"></span><span class="pcd-sec"></span><span class="power-cd-key">Z</span>
+      </button>
+      <button type="button" class="power-cd-slot locked-power" data-simkey="KeyY" title="Salto Sísmico Gamma (Y)">
+        ☢️<span class="pcd-mask"></span><span class="pcd-sec"></span><span class="power-cd-key">Y</span>
+      </button>
+      <button type="button" class="power-cd-slot locked-power" data-simkey="KeyN" title="Escudo Electromagnético (N)">
+        🛡️<span class="pcd-mask"></span><span class="pcd-sec"></span><span class="power-cd-key">N</span>
+      </button>
+      <button type="button" class="power-cd-slot locked-power" data-simkey="KeyM" title="Relámpago en Cadena (M)">
+        🌩️<span class="pcd-mask"></span><span class="pcd-sec"></span><span class="power-cd-key">M</span>
+      </button>
+      <button type="button" class="power-cd-slot locked-power" data-simkey="KeyU" title="Blaster Óseo (U)">
+        💀<span class="pcd-mask"></span><span class="pcd-sec"></span><span class="power-cd-key">U</span>
+      </button>
+      <button type="button" class="power-cd-slot locked-power" data-simkey="KeyO" title="Kameja v2 (O)">
+        🔵<span class="pcd-mask"></span><span class="pcd-sec"></span><span class="power-cd-key">O</span>
+      </button>
+      <button type="button" class="power-cd-slot locked-power" data-simkey="KeyI" title="La Genkidama (I)">
+        🌌<span class="pcd-mask"></span><span class="pcd-sec"></span><span class="power-cd-key">I</span>
+      </button>
+      <button type="button" class="power-cd-slot locked-power" data-simkey="KeyK" title="Patineta Pro (K)">
+        🛹<span class="pcd-mask"></span><span class="pcd-sec"></span><span class="power-cd-key">K</span>
+      </button>
+    </div>
+
+    <!-- BARRA DE CONTROLES CONTEXTUALES -->
+    <div id="context-controls-bar" aria-hidden="true">
+      <span class="ctx-mode-tag" id="ctx-mode-tag">A PIE</span>
+      <span id="ctx-controls-txt">WASD Mover • Ctrl Cámara • Shift Esquivar • Click/F Golpear • E Interactuar • L Celular</span>
+    </div>
+
+    <!-- BANNERS, TOAST Y PROMPT -->
+    <div id="zone-banner" role="status">Gran Domo Central</div>
+    <div id="toast" role="status" aria-live="polite">¡Notificación!</div>
+    <div id="interact-prompt" role="status">
+      <span class="key-pill">E</span>
+      <span id="prompt-text">Interactuar</span>
+    </div>
+
+    <!-- CAJA DE DIÁLOGOS RPG -->
+    <div id="dialogue-box" role="dialog" aria-labelledby="dlg-name" aria-describedby="dlg-text">
+      <div id="dlg-portrait"><canvas id="dlg-portrait-canvas" width="96" height="96"></canvas></div>
+      <div id="dlg-content">
+        <div id="dlg-speaker">
+          <span id="dlg-name">Jesús</span>
+          <span id="dlg-role">El Papi God</span>
+        </div>
+        <div id="dlg-text"></div>
+        <div id="dlg-choices"></div>
+      </div>
+    </div>
+
+    <!-- ZONA LIBRE PARA ROTAR CÁMARA EN MÓVIL -->
+    <div id="mobile-cam-zone" aria-hidden="true"></div>
+
+    <!-- CONTROLES TÁCTILES A PIE -->
+    <div id="touch-controls">
+      <div id="joystick-zone" aria-label="Joystick de movimiento"><div id="joystick-knob"></div></div>
+      <div id="mobile-btns" aria-label="Botones táctiles de acción">
+        <button class="mob-btn" type="button" id="mob-atk" style="background:rgba(230,57,70,0.92);">⚔️<br>F</button>
+        <button class="mob-btn" type="button" id="mob-ray" style="background:rgba(76,201,240,0.9);color:#13111c;">⚡<br>RAYO</button>
+        <button class="mob-btn" type="button" id="mob-emote" style="background:rgba(255,77,141,0.9);">🤗<br>G</button>
+        <button class="mob-btn" type="button" id="mob-dash" style="background:rgba(6,214,160,0.9);color:#13111c;">💨<br>DASH</button>
+        <button class="mob-btn" type="button" id="mob-act">💬<br>E</button>
+        <button class="mob-btn" type="button" id="mob-jump" style="background:rgba(255,209,102,0.94);color:#13111c;">⬆️<br>SALTO</button>
+      </div>
+    </div>
+
+    <!-- CONTROLES TÁCTILES CONTEXTUALES DE CONDUCCIÓN (AUTO DEPORTIVO V8) -->
+    <div id="mobile-drive-controls" aria-label="Controles táctiles de conducción">
+      <div class="drive-pad-left">
+        <button class="mob-drive-btn" type="button" id="mob-steer-left" aria-label="Girar izquierda">⬅️<br>IZQ</button>
+        <button class="mob-drive-btn" type="button" id="mob-steer-right" aria-label="Girar derecha">➡️<br>DER</button>
+        <button class="mob-drive-btn" type="button" id="mob-car-exit" aria-label="Bajar del auto">🚪<br>E</button>
+      </div>
+      <div class="drive-pad-right">
+        <div class="drive-btn-row">
+          <button class="mob-drive-btn emp" type="button" id="mob-car-emp" aria-label="Pulso EMP">⚡<br>EMP</button>
+          <button class="mob-drive-btn" type="button" id="mob-car-fire" aria-label="Disparar torretas">🔫<br>F</button>
+          <button class="mob-drive-btn nitro" type="button" id="mob-car-nitro" aria-label="Activar nitro">🔥<br>NITRO</button>
+        </div>
+        <div class="drive-btn-row">
+          <button class="mob-drive-btn brake" type="button" id="mob-brake" aria-label="Freno y reversa">🛑<br>FRENO</button>
+          <button class="mob-drive-btn gas" type="button" id="mob-gas" aria-label="Acelerar">▲<br>GAS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- === FIN DE PARTE 1 DE 2 DE INDEX.HTML — PEGA LA PARTE 2 JUSTO DEBAJO === -->
+   <!-- ========================================================================
+       PARTE 2 DE 2 (FINAL): MODALES UNIFICADOS, CELULAR 011 (5 ACTOS + JSON +
+       AUDIO + MAPA), CONFIRMACIÓN 2 PASOS, START SCREEN Y CONTROLADOR UI v8
+       ======================================================================== -->
+
+  <!-- ========================================================================
+       MODAL 1: TIENDA DEL PLANTEL Y MERCADO NEGRO (#shop-modal — TECLA B)
+       ======================================================================== -->
+  <div id="shop-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shop-modal-title">
+    <div class="modal-box aaa-modal-wide" style="max-width:720px;">
+      <div class="aaa-modal-header">
+        <h3 id="shop-modal-title">🛒 Tienda del Plantel & Mercado Negro</h3>
+        <button class="aaa-close-x" type="button" data-close-modal="shop-modal" aria-label="Cerrar tienda">✕</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <p style="font-size:0.82rem;color:#cbd5e1;margin:0;">
+          Dinero disponible: <b style="color:#ffd166;">$<span id="shop-money">150</span></b>
+          <span id="shop-discount" style="color:#06d6a0;margin-left:8px;"></span>
+        </p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="shop-filter-bar" role="tablist" aria-label="Filtrar artículos de tienda">
+          <button class="choice-btn accent" type="button" data-shop-filter="all" role="tab" aria-selected="true">Todo</button>
+          <button class="choice-btn" type="button" data-shop-filter="weapons" role="tab" aria-selected="false">Armas</button>
+          <button class="choice-btn" type="button" data-shop-filter="consumables" role="tab" aria-selected="false">Curación y Equipo</button>
+          <button class="choice-btn" type="button" data-shop-filter="ultimates" role="tab" aria-selected="false">Supremos</button>
+        </div>
+      </div>
+
+      <div style="font-size:0.72rem;color:#cbd5e1;margin-bottom:10px;background:rgba(255,209,102,0.06);padding:8px 12px;border-radius:11px;border:1px solid rgba(255,209,102,0.22);">
+        💡 <b>Consejo de Frank (F3):</b> Cambia a Frank antes de comprar para activar su <b>25% de descuento</b> en armas, curación y equipo (los consumibles definitivos <b>Kameja</b> y <b>Genkidama</b> mantienen precio fijo).
+      </div>
+
+      <div id="shop-list"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <span style="font-size:0.7rem;color:#94a3b8;">Atajo rápido: tecla <b>B</b> • <kbd class="kbd-key">Esc</kbd> para salir</span>
+        <button class="choice-btn accent" type="button" id="btn-close-shop">Cerrar (B)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: BITÁCORA CLÁSICA (#journal-modal — COMPATIBILIDAD TECLA J)
+       ======================================================================== -->
+  <div id="journal-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="journal-modal-title">
+    <div class="modal-box aaa-modal-wide" style="max-width:700px;">
+      <div class="aaa-modal-header">
+        <h3 id="journal-modal-title">📖 La Crónica del CBTIS 011 — 5 Actos</h3>
+        <button class="aaa-close-x" type="button" data-close-modal="journal-modal" aria-label="Cerrar bitácora">✕</button>
+      </div>
+      <p style="font-size:0.76rem;color:#cbd5e1;margin-bottom:10px;line-height:1.45;">
+        Sigue la campaña unificada en <b>5 Actos</b> y usa el <b>Celular 011 (L)</b> para consultar tus coleccionables, guardar con respaldo JSON, mejorar talentos y revisar el bestiario.
+      </p>
+      <div id="journal-list"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <button class="choice-btn cyan" type="button" data-open-modal="phone-modal">📱 Abrir Celular 011 (L)</button>
+        <button class="choice-btn accent" type="button" id="btn-close-journal">Cerrar (J)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: MANUAL DE CONTROLES CONTEXTUALES (#help-modal — TECLA H)
+       ======================================================================== -->
+  <div id="help-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-box aaa-modal-wide">
+      <div class="aaa-modal-header">
+        <h3 id="help-modal-title">🎮 Manual de Controles — Edición Unificada v8</h3>
+        <button class="aaa-close-x" type="button" data-close-modal="help-modal" aria-label="Cerrar controles">✕</button>
+      </div>
+
+      <div class="aaa-tab-bar" data-tab-group="help-tabs">
+        <button class="aaa-tab-btn active" type="button" data-tab-target="help-move">🏃 A Pie y Combate</button>
+        <button class="aaa-tab-btn" type="button" data-tab-target="help-powers">⚡ Poderes y Vehículos</button>
+        <button class="aaa-tab-btn" type="button" data-tab-target="help-menus">📱 Menús, Cámara y Móvil</button>
+      </div>
+
+      <div class="aaa-tab-panel active" id="help-move" data-tab-panel="help-tabs">
+        <table class="controls-table">
+          <thead>
+            <tr>
+              <th>Entrada</th>
+              <th>Acción</th>
+              <th>Detalle Táctico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><kbd class="kbd-key">W</kbd> <kbd class="kbd-key">A</kbd> <kbd class="kbd-key">S</kbd> <kbd class="kbd-key">D</kbd> / Flechas</td>
+              <td><b>Moverse</b></td>
+              <td>Desplazamiento relativo a la orientación de la cámara en campus, interiores y dimensiones.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">Espacio</kbd></td>
+              <td><b>Doble Salto / Volar</b></td>
+              <td>Pulsa 2 veces para voltereta aérea. Con Núcleo Cósmico, mantenlo en el aire para volar.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">Shift</kbd></td>
+              <td><b>Dash / Esquive Perfecto</b></td>
+              <td>Esquivar justo antes de un golpe o proyectil activa cámara lenta breve y bono de daño.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">Click Izq</kbd> / <kbd class="kbd-key">F</kbd></td>
+              <td><b>Combo / Disparar</b></td>
+              <td>Combo de 3 golpes en cuerpo a cuerpo (remate 360°) o disparo con armas de rango.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">Tab</kbd></td>
+              <td><b>Fijar Objetivo (Lock-On)</b></td>
+              <td>Bloquea la mira sobre jefes, generadores Tesla, cristales lunares o clones glitch.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">1</kbd> – <kbd class="kbd-key">5</kbd> / Rueda</td>
+              <td><b>Selector de Arsenal</b></td>
+              <td>Puños, Bat de Aluminio, Resortera, Cañón SodaBoom y Blaster Alienígena.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">Q</kbd> / Click en Círculo</td>
+              <td><b>Crítico QTE</b></td>
+              <td>Golpe de postura crítico cuando aparece el círculo dorado/rojo sobre un jefe.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">E</kbd></td>
+              <td><b>Interactuar</b></td>
+              <td>Hablar, abrir tiendas, recoger pistas/piezas, jugar billar/básquet/voleibol o subir al auto.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">G</kbd></td>
+              <td><b>Emote / Abrazo Rudolf</b></td>
+              <td>Saludo de la banda o escena clásica si Rudolf anda cerca.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="aaa-tab-panel" id="help-powers" data-tab-panel="help-tabs">
+        <table class="controls-table">
+          <thead>
+            <tr>
+              <th>Tecla</th>
+              <th>Habilidad / Vehículo</th>
+              <th>Requisito y Efecto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><kbd class="kbd-key">F1</kbd> – <kbd class="kbd-key">F4</kbd></td>
+              <td><b>Cambiar Protagonista</b></td>
+              <td>Jesús (+Rep), Alonso (+ventas), Frank (-25% tienda), Rudolf (radar de secretos).</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">X</kbd> / <kbd class="kbd-key">V</kbd> / <kbd class="kbd-key">Z</kbd></td>
+              <td><b>Cósmico / Infernal / Crono</b></td>
+              <td>Rayo volumétrico (X), Nova de fuego (V) y congelación temporal (Z).</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">Y</kbd> / <kbd class="kbd-key">N</kbd> / <kbd class="kbd-key">M</kbd> / <kbd class="kbd-key">U</kbd></td>
+              <td><b>Poderes de Jefe y Ruta</b></td>
+              <td>Salto Gamma (Y), Escudo Electromagnético (N), Relámpago (M) y Blaster Óseo (U).</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">O</kbd> / <kbd class="kbd-key">I</kbd></td>
+              <td><b>Kameja / Genkidama</b></td>
+              <td>Consumibles definitivos de 1 uso que se adquieren en la Tienda (B).</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">K</kbd></td>
+              <td><b>Patineta Pro Urbana</b></td>
+              <td>Espacio Ollie • F o Espacio x2 truco aéreo • Shift Manual/Grind.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">E</kbd> en Auto V8</td>
+              <td><b>Auto Deportivo Armado</b></td>
+              <td>WASD conducir • Shift Nitro • Espacio Derrape • Click/F Torretas • Q Pulso EMP • R re-centrar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="aaa-tab-panel" id="help-menus" data-tab-panel="help-tabs">
+        <table class="controls-table">
+          <thead>
+            <tr>
+              <th>Tecla / Gesto</th>
+              <th>Sistema</th>
+              <th>Función</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><kbd class="kbd-key">Ctrl</kbd> (PC)</td>
+              <td><b>Bloqueo de Cámara</b></td>
+              <td>Fija o libera el ratón sobre el canvas para girar la cámara sin mantener clic derecho.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">Click Der</kbd> + Arrastrar</td>
+              <td><b>Rotar Cámara Libre</b></td>
+              <td>Alternativa clásica sin bloquear el cursor (Shift + Rueda ajusta distancia).</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">C</kbd> / <kbd class="kbd-key">P</kbd></td>
+              <td><b>1ra/3ra Persona / Foto</b></td>
+              <td>Cambia el ángulo de visión (C) u oculta toda la interfaz para capturas (P).</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">L</kbd> / <kbd class="kbd-key">B</kbd> / <kbd class="kbd-key">J</kbd></td>
+              <td><b>Celular / Tienda / Bitácora</b></td>
+              <td>Acceso directo al centro de control, compras y crónica de los 5 Actos.</td>
+            </tr>
+            <tr>
+              <td><kbd class="kbd-key">T</kbd> / <kbd class="kbd-key">R</kbd> / <kbd class="kbd-key">Esc</kbd></td>
+              <td><b>Clima / Destrabar / Pausa</b></td>
+              <td>Rota entre los 6 climas de Hermosillo (T), vuelve a zona segura (R) o pausa (Esc).</td>
+            </tr>
+            <tr>
+              <td>Pantalla Táctil</td>
+              <td><b>Controles Contextuales</b></td>
+              <td>A pie usa joystick y botones de acción; en auto cambia automáticamente a pedales, torretas y EMP.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <span style="font-size:0.7rem;color:#94a3b8;">Puedes abrir este manual en cualquier momento con <kbd class="kbd-key">H</kbd>.</span>
+        <button class="choice-btn accent" type="button" id="btn-close-help">¡Entendido!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4: FINALES CINEMATOGRÁFICOS (#ending-modal)
+       ======================================================================== -->
+  <div id="ending-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="end-title">
+    <div class="modal-box ending-card">
+      <div class="ending-badge" id="end-badge">FINAL DESBLOQUEADO</div>
+      <h3 id="end-title" style="font-size:1.55rem;">Leyendas del CBTIS 011</h3>
+      <p id="end-desc" style="font-size:0.86rem;color:#e2e8f0;line-height:1.52;margin:10px 0 14px;"></p>
+      <div id="end-stats" style="background:rgba(255,255,255,0.06);border-radius:14px;padding:12px;font-size:0.78rem;margin-bottom:14px;text-align:left;line-height:1.6;"></div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="choice-btn accent" type="button" id="btn-end-continue">Seguir Explorando</button>
+        <button class="choice-btn cyan" type="button" data-open-modal="phone-modal">📱 Ver Todos los Finales</button>
+        <button class="choice-btn" type="button" id="btn-end-replay">Reiniciar Partida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 5: CELULAR 011 UNIFICADO (#phone-modal — TECLA L)
+       5 Actos • Guardado + JSON • Talentos • Bestiario • Mapa • Logros • Audio
+       ======================================================================== -->
+  <div id="phone-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="phone-modal-title">
+    <div class="modal-box aaa-modal-wide" style="max-width:920px !important;">
+      <div class="aaa-modal-header">
+        <div>
+          <h3 id="phone-modal-title">📱 Celular 011 — Centro de Control Unificado</h3>
+          <div id="phone-header-status" style="font-size:0.68rem;color:#94a3b8;font-weight:800;margin-top:2px;">
+            Hermosillo, Sonora • Campaña en 5 Actos • Respaldo Local
+          </div>
+        </div>
+        <button class="aaa-close-x" type="button" data-close-modal="phone-modal" aria-label="Cerrar celular">✕</button>
+      </div>
+
+      <div class="aaa-tab-bar" data-tab-group="phone-tabs">
+        <button class="aaa-tab-btn active" type="button" data-tab-target="phone-story">📖 5 Actos</button>
+        <button class="aaa-tab-btn" type="button" data-tab-target="phone-saves">💾 Guardado</button>
+        <button class="aaa-tab-btn" type="button" data-tab-target="phone-talents">🌟 Talentos</button>
+        <button class="aaa-tab-btn" type="button" data-tab-target="phone-bestiary">👹 Bestiario</button>
+        <button class="aaa-tab-btn" type="button" data-tab-target="phone-map">🗺️ Mapa & Items</button>
+        <button class="aaa-tab-btn" type="button" data-tab-target="phone-trophies">🏆 Logros</button>
+        <button class="aaa-tab-btn" type="button" data-tab-target="phone-audio">🎚️ Audio</button>
+        <button class="aaa-tab-btn" type="button" data-tab-target="phone-finales">🎬 Finales</button>
+        <button class="aaa-tab-btn" type="button" data-tab-target="phone-insta">📸 Red 011</button>
+      </div>
+
+      <!-- TAB 1: HISTORIA UNIFICADA EN 5 ACTOS + TERMÓMETRO DE DECISIONES -->
+      <div class="aaa-tab-panel active" id="phone-story" data-tab-panel="phone-tabs">
+        <div style="background:rgba(255,209,102,0.08);border:1px solid rgba(255,209,102,0.3);border-radius:13px;padding:10px 14px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;font-weight:900;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+            <span style="color:#06d6a0;">🤝 LEALTAD DE LA BANDA</span>
+            <span id="karma-status-label" style="color:#ffd166;">Equilibrado (50 / 50)</span>
+            <span style="color:#e63946;">🔥 CIZAÑA Y CAOS</span>
+          </div>
+          <div style="height:8px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden;">
+            <div id="karma-meter-fill" style="height:100%;width:50%;background:linear-gradient(90deg,#06d6a0,#ffd166,#e63946);transition:width 0.3s ease;"></div>
+          </div>
+          <div style="font-size:0.68rem;color:#cbd5e1;margin-top:6px;">
+            Rescatar alumnos, subir reputación y ayudar a la banda aumenta tu Lealtad; travesuras, pirotecnia y contrabando inclinan la balanza hacia Cizaña y cambian el desenlace.
+          </div>
+        </div>
+
+        <div class="codex-grid" id="phone-acts-grid">
+          <article class="codex-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">Acto I • Lunes en el 011</div>
+              <span class="codex-pill" id="act1-badge">En Curso</span>
+            </div>
+            <p class="codex-text">Reúne las 4 pistas del Expediente Guinda (Andrés, Kike, Izak y Roque Enroque) y vence a <b>Fer</b> en las canchas para recuperar la Llave Maestra.</p>
+          </article>
+
+          <article class="codex-card hulk-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">Acto II • Sabotaje en el Lab 102</div>
+              <span class="codex-pill menta" id="act2-badge">Pendiente</span>
+            </div>
+            <p class="codex-text">Evacúa a los atrapados del incendio hacia el Gran Domo y estampa a <b>Hulk Rudolf</b> contra los pilares para curarlo.</p>
+          </article>
+
+          <article class="codex-card electro-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">Acto III • Cortocircuito en Talleres</div>
+              <span class="codex-pill cyan" id="act3-badge">Pendiente</span>
+            </div>
+            <p class="codex-text">Detén el apagón provocado por <b>Electro Mateo</b> destruyendo los 4 generadores Tesla en Fase 2 para abrir su escudo.</p>
+          </article>
+
+          <article class="codex-card hell-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">Acto IV • Fuga y El Inframundo</div>
+              <span class="codex-pill danger" id="act4-badge">Pendiente</span>
+            </div>
+            <p class="codex-text">Completa la fuga en el Auto Deportivo por Alfredo Eguiarte, cruza el portal junto al Lab 102 y vence al <b>Señor Demonio</b>.</p>
+          </article>
+
+          <article class="codex-card psycho-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">Acto V • La Verdad del Servidor</div>
+              <span class="codex-pill epic" id="act5-badge">Pendiente</span>
+            </div>
+            <p class="codex-text">Investiga la PC Maldita tras 72h de ranked, calma a <b>Alonso Psicópata</b> y desbloquea los desenlaces principales. Rutas secretas: <b>El Calaca</b>, <b>La Luna</b> y <b>Rey Topo</b>.</p>
+          </article>
+        </div>
+
+        <div id="phone-active-missions-list" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- TAB 2: GUARDADO VERSIONADO (3 RANURAS + AUTOGUARDADO + EXPORT/IMPORT JSON) -->
+      <div class="aaa-tab-panel" id="phone-saves" data-tab-panel="phone-tabs">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <p style="font-size:0.75rem;color:#cbd5e1;margin:0;">
+            Guardado local en 3 ranuras con validación anti-corrupción. Además puedes descargar o cargar un respaldo <b>.json</b>.
+          </p>
+          <span class="autosave-indicator" id="autosave-status-pill">Autoguardado listo</span>
+        </div>
+
+        <div class="settings-group" id="save-slots-container">
+          <div class="save-slot-card" data-slot="0">
+            <div>
+              <b style="color:#4cc9f0;font-family:'Fredoka',sans-serif;">🔄 Ranura 0 — Autoguardado</b>
+              <div class="save-slot-meta" id="save-meta-0">Sin autoguardado aún</div>
+            </div>
+            <div class="save-slot-actions">
+              <button class="choice-btn cyan" type="button" data-load-slot="0">Cargar</button>
+            </div>
+          </div>
+
+          <div class="save-slot-card" data-slot="1">
+            <div>
+              <b style="color:#ffd166;font-family:'Fredoka',sans-serif;">💾 Ranura 1 — Principal</b>
+              <div class="save-slot-meta" id="save-meta-1">Vacía — Lista para guardar</div>
+            </div>
+            <div class="save-slot-actions">
+              <button class="choice-btn accent" type="button" data-save-slot="1">Guardar</button>
+              <button class="choice-btn" type="button" data-load-slot="1">Cargar</button>
+              <button class="choice-btn danger" type="button" data-clear-slot="1">Borrar</button>
+            </div>
+          </div>
+
+          <div class="save-slot-card" data-slot="2">
+            <div>
+              <b style="color:#ffd166;font-family:'Fredoka',sans-serif;">💾 Ranura 2 — Ruta Alterna</b>
+              <div class="save-slot-meta" id="save-meta-2">Vacía — Lista para guardar</div>
+            </div>
+            <div class="save-slot-actions">
+              <button class="choice-btn accent" type="button" data-save-slot="2">Guardar</button>
+              <button class="choice-btn" type="button" data-load-slot="2">Cargar</button>
+              <button class="choice-btn danger" type="button" data-clear-slot="2">Borrar</button>
+            </div>
+          </div>
+
+          <div class="save-slot-card" data-slot="3">
+            <div>
+              <b style="color:#ffd166;font-family:'Fredoka',sans-serif;">💾 Ranura 3 — Post-Juego / Jefes</b>
+              <div class="save-slot-meta" id="save-meta-3">Vacía — Lista para guardar</div>
+            </div>
+            <div class="save-slot-actions">
+              <button class="choice-btn accent" type="button" data-save-slot="3">Guardar</button>
+              <button class="choice-btn" type="button" data-load-slot="3">Cargar</button>
+              <button class="choice-btn danger" type="button" data-clear-slot="3">Borrar</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="save-io-bar">
+          <div style="font-size:0.73rem;color:#dbe4f0;font-weight:700;">
+            📦 <b>Respaldo portátil:</b> Guarda una copia externa o transfiere tu partida entre PC y celular.
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="choice-btn cyan" type="button" id="btn-export-json">⬇️ Exportar JSON</button>
+            <button class="choice-btn" type="button" id="btn-import-json">⬆️ Importar JSON</button>
+            <input type="file" id="input-import-json" accept="application/json,.json" hidden>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: TALENTOS PERMANENTES Y SKINS/AURAS -->
+      <div class="aaa-tab-panel" id="phone-talents" data-tab-panel="phone-tabs">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;background:rgba(76,201,240,0.1);border:1px solid rgba(76,201,240,0.3);border-radius:11px;padding:8px 12px;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:0.76rem;font-weight:800;color:#fff8ec;">Mejoras permanentes y cosméticos 3D del protagonista activo:</span>
+          <span id="talent-points-pill" class="codex-pill cyan">Nv.1 • $150</span>
+        </div>
+        <div class="codex-grid" id="talents-grid">
+          <div class="codex-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">❤️ Resistencia Sonorense</div>
+              <span class="codex-pill" id="tal-hp-lvl">Nv. 0/5</span>
+            </div>
+            <p class="codex-text">Aumenta la salud máxima permanente de la banda (+25 HP por rango).</p>
+            <button class="choice-btn" type="button" data-upgrade-talent="hp">Mejorar</button>
+          </div>
+          <div class="codex-card electro-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">⚡ Reflejos de Recreo</div>
+              <span class="codex-pill cyan" id="tal-dodge-lvl">Nv. 0/5</span>
+            </div>
+            <p class="codex-text">Mayor velocidad de movimiento y recuperación acelerada del Dash.</p>
+            <button class="choice-btn" type="button" data-upgrade-talent="dodge">Mejorar</button>
+          </div>
+          <div class="codex-card boss-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">👊 Fuerza del 011</div>
+              <span class="codex-pill danger" id="tal-dmg-lvl">Nv. 0/5</span>
+            </div>
+            <p class="codex-text">Incrementa el daño base en combos, armas y golpes críticos QTE.</p>
+            <button class="choice-btn" type="button" data-upgrade-talent="dmg">Mejorar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: BESTIARIO COMPLETO (CAMPAÑA + SECRETOS) -->
+      <div class="aaa-tab-panel" id="phone-bestiary" data-tab-panel="phone-tabs">
+        <div class="codex-grid">
+          <article class="codex-card boss-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">🥊 Fer (El Bully de 6to)</div>
+              <span class="codex-pill danger">Acto I • Canchas</span>
+            </div>
+            <p class="codex-text">Combina embestidas, proyectiles y una Fase Titán al bajar su vida. Espera el aviso rojo para hacer Esquive Perfecto (Shift) y castigar con QTE.</p>
+            <div class="codex-meta">Recompensa: <b>Llave Maestra + $380</b></div>
+          </article>
+
+          <article class="codex-card hulk-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">☢️ Hulk Rudolf Gamma</div>
+              <span class="codex-pill menta">Acto II • Lab 102</span>
+            </div>
+            <p class="codex-text">Arranca rocas, hace aplausos sónicos y embiste. Ponte detrás de un pilar de concreto para que choque y quede aturdido (x1.6 daño).</p>
+            <div class="codex-meta">Recompensa: <b>Salto Sísmico (Y) + Rudolf (F4)</b></div>
+          </article>
+
+          <article class="codex-card electro-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">⚡ Electro Mateo</div>
+              <span class="codex-pill cyan">Acto III • Talleres</span>
+            </div>
+            <p class="codex-text">Usa teletransporte y rayos en cruz. En Fase 2 se protege con 4 generadores Tesla: fíjalos con <b>Tab</b> y rómpelos para derribar su escudo.</p>
+            <div class="codex-meta">Recompensa: <b>$850 + +85 Rep</b></div>
+          </article>
+
+          <article class="codex-card hell-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">👹 Señor Demonio</div>
+              <span class="codex-pill danger">Acto IV • Inframundo</span>
+            </div>
+            <p class="codex-text">Invoca pilares de magma, meteoritos y demonios guardias. Recupera las 3 boletas mientras mantienes la distancia en los puentes.</p>
+            <div class="codex-meta">Recompensa: <b>Onda Infernal (V) + $620</b></div>
+          </article>
+
+          <article class="codex-card psycho-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">🧠 Alonso Psicópata</div>
+              <span class="codex-pill epic">Acto V • PC Maldita</span>
+            </div>
+            <p class="codex-text">Alterna teletransporte, zonas corruptas y clones glitch en Pantallazo Azul. Limpia los clones primero para reducir la presión de proyectiles.</p>
+            <div class="codex-meta">Recompensa: <b>Overclock (+20% Daño) + $720</b></div>
+          </article>
+
+          <article class="codex-card sans-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">💀 El Calaca (Juicio)</div>
+              <span class="codex-pill cyan">Secreto • Patio Norte</span>
+            </div>
+            <p class="codex-text">Esquiva todos tus ataques hasta agotar su energía. <b>Regla clave:</b> con huesos <b>AZULES</b> quédate completamente quieto; salta los blancos.</p>
+            <div class="codex-meta">Recompensa: <b>Blaster Óseo (U) + $900</b></div>
+          </article>
+
+          <article class="codex-card ovni-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">👑🛸 Emperador OVNI Lunar</div>
+              <span class="codex-pill epic">Secreto • La Luna</span>
+            </div>
+            <p class="codex-text">Aprovecha la baja gravedad lunar para saltar ondas expansivas. Destruye los 4 cristales de escudo en Fase 2 antes de lanzar Kameja o Genkidama.</p>
+            <div class="codex-meta">Recompensa: <b>Pulso Lunar + Final 8</b></div>
+          </article>
+
+          <article class="codex-card hell-card">
+            <div class="codex-card-top">
+              <div class="codex-card-title">⛏️ El Rey Topo</div>
+              <span class="codex-pill danger">Secreto • Alcantarilla</span>
+            </div>
+            <p class="codex-text">Se entierra bajo la caverna para emerger bajo tus pies. Mantente en movimiento en Fase 2/3 y esquiva los picos de roca señalados.</p>
+            <div class="codex-meta">Recompensa: <b>$920 + +90 Rep</b></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TAB 5: MAPA, ZONAS Y CHECKLIST DE COLECCIONABLES -->
+      <div class="aaa-tab-panel" id="phone-map" data-tab-panel="phone-tabs">
+        <div class="collect-checklist-grid" id="collectibles-summary-grid">
+          <div class="collect-pill-card"><div class="val" id="col-eggs">0/28</div><div class="lbl">🥚 Secretos</div></div>
+          <div class="collect-pill-card"><div class="val" id="col-clues">0/4</div><div class="lbl">🔎 Pistas Acto I</div></div>
+          <div class="collect-pill-card"><div class="val" id="col-dogs">0/4</div><div class="lbl">🐶 Perritos</div></div>
+          <div class="collect-pill-card"><div class="val" id="col-trash">0/4</div><div class="lbl">♻️ Nota Verde</div></div>
+          <div class="collect-pill-card"><div class="val" id="col-souls">0/3</div><div class="lbl">📜 Boletas Infierno</div></div>
+          <div class="collect-pill-card"><div class="val" id="col-rocket">0/3</div><div class="lbl">🚀 Piezas Cohete</div></div>
+          <div class="collect-pill-card"><div class="val" id="col-pranks">0/5</div><div class="lbl">🎭 Travesuras</div></div>
+          <div class="collect-pill-card"><div class="val" id="col-weapons">1/5</div><div class="lbl">⚔️ Arsenal</div></div>
+        </div>
+
+        <div class="codex-grid">
+          <article class="codex-card">
+            <div class="codex-card-title">🏛️ Campus CBTIS 011</div>
+            <p class="codex-text">Entrada Alfredo Eguiarte, Caseta Don Chema, Pasillos Guindas, Gran Domo, Aula 101, Lab 102, Biblioteca, Dirección, Talleres, Cafetería, Canchas, Voleibol 2v2, Fut 7 y Skatepark 011.</p>
+          </article>
+          <article class="codex-card electro-card">
+            <div class="codex-card-title">🛍️ Plaza Dila & El Centro</div>
+            <p class="codex-text">Cruza la avenida hacia OXXO 24h, Nike, El Mandadito, Ryoga, Little Caesar's, Billar El 011, Taquería El Pariente y continúa al sur rumbo a Plaza Zaragoza, Catedral y Palacio de Gobierno.</p>
+          </article>
+          <article class="codex-card ovni-card">
+            <div class="codex-card-title">🌌 Dimensiones Especiales</div>
+            <p class="codex-text">Portal del Inframundo (-28, -45) junto al Lab 102 • Alcantarilla del Túnel Topo (-8, -48) • Plataforma del Cohete Lunar de Cuvontes (76, -78).</p>
+          </article>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="choice-btn cyan" type="button" id="btn-phone-open-u10">⚡ Abrir Centro de Viaje Rápido (F9)</button>
+          <button class="choice-btn" type="button" id="btn-phone-unstuck">🧭 Destrabar en Gran Domo</button>
+        </div>
+      </div>
+
+      <!-- TAB 6: LOGROS Y TROFEOS -->
+      <div class="aaa-tab-panel" id="phone-trophies" data-tab-panel="phone-tabs">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;background:rgba(255,209,102,0.08);border:1px solid rgba(255,209,102,0.3);border-radius:11px;padding:8px 12px;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:0.76rem;font-weight:800;color:#fff8ec;">Salón de la Fama CBTIS 011</span>
+          <span id="trophy-summary-pill" class="codex-pill">0 / 14 Desbloqueados</span>
+        </div>
+        <div class="codex-grid" id="trophies-grid"></div>
+      </div>
+
+      <!-- TAB 7: MEZCLADOR DE AUDIO Y RADIO DEL PLANTEL -->
+      <div class="aaa-tab-panel" id="phone-audio" data-tab-panel="phone-tabs">
+        <div class="audio-mixer-grid">
+          <div class="mixer-slider-row">
+            <div class="mixer-slider-head"><span>🔊 Volumen General</span><span id="lbl-vol-master">100%</span></div>
+            <input class="setting-range" type="range" id="opt-vol-master" min="0" max="100" value="100" aria-label="Volumen general">
+          </div>
+          <div class="mixer-slider-row">
+            <div class="mixer-slider-head"><span>🎵 Música Ambiental</span><span id="lbl-vol-music">100%</span></div>
+            <input class="setting-range" type="range" id="opt-vol-music" min="0" max="100" value="100" aria-label="Volumen de música">
+          </div>
+          <div class="mixer-slider-row">
+            <div class="mixer-slider-head"><span>⚔️ Efectos y Voces</span><span id="lbl-vol-sfx">100%</span></div>
+            <input class="setting-range" type="range" id="opt-vol-sfx" min="0" max="100" value="100" aria-label="Volumen de efectos">
+          </div>
+        </div>
+
+        <div class="codex-card" style="margin-bottom:10px;">
+          <div class="codex-card-title">📻 Pistas del Campus y Pruebas de Audio</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;">
+            <button class="choice-btn" type="button" data-audio-mode="chill">Lo-Fi Sonora</button>
+            <button class="choice-btn" type="button" data-audio-mode="stealth">Sigilo</button>
+            <button class="choice-btn" type="button" data-audio-mode="boss">Combate Jefe</button>
+            <button class="choice-btn" type="button" data-audio-mode="hell">Inframundo</button>
+            <button class="choice-btn" type="button" data-audio-mode="moon">La Luna</button>
+            <button class="choice-btn cyan" type="button" id="btn-audio-bell">🔔 Timbre Escolar</button>
+            <button class="choice-btn accent" type="button" id="btn-audio-mute-toggle">🔇 Silenciar / Activar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 8: FINALES DESBLOQUEABLES (CONTENEDOR RENDERIZADO POR phone011) -->
+      <div class="aaa-tab-panel" id="phone-finales" data-tab-panel="phone-tabs">
+        <div id="phone-finales-content"></div>
+      </div>
+
+      <!-- TAB 9: RED SOCIAL INSTA011 (CONTENEDOR RENDERIZADO POR phone011) -->
+      <div class="aaa-tab-panel" id="phone-insta" data-tab-panel="phone-tabs">
+        <div id="phone-insta-content"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <span style="font-size:0.68rem;color:#94a3b8;">Tip: usa <kbd class="kbd-key">L</kbd> para abrir/guardar el celular en cualquier momento.</span>
+        <button class="choice-btn accent" type="button" data-close-modal="phone-modal">Guardar Celular (L)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 6: AJUSTES DE GRÁFICOS, HUD, CÁMARA Y ACCESIBILIDAD (#settings-modal)
+       ======================================================================== -->
+  <div id="settings-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-box aaa-modal-wide" style="max-width:680px;">
+      <div class="aaa-modal-header">
+        <h3 id="settings-modal-title">⚙️ Ajustes de Gráficos, Cámara y Accesibilidad</h3>
+        <button class="aaa-close-x" type="button" data-close-modal="settings-modal" aria-label="Cerrar ajustes">✕</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>🎮 Calidad Gráfica 3D</b>
+            <span>Ajusta sombras y densidad de píxeles para celular, laptop o escritorio.</span>
+          </div>
+          <select class="setting-select" id="opt-gfx-quality" aria-label="Calidad Gráfica">
+            <option value="low">Rápido (Celular / Laptop)</option>
+            <option value="medium" selected>Equilibrado (60 FPS)</option>
+            <option value="high">Alto (Sombras HD)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>📐 Escala del HUD</b>
+            <span>Ajusta el tamaño de las tarjetas y botones según tu pantalla.</span>
+          </div>
+          <select class="setting-select" id="opt-hud-scale" aria-label="Escala del HUD">
+            <option value="compact">Compacto (88%)</option>
+            <option value="normal" selected>Normal (100%)</option>
+            <option value="large">Grande (108%)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>🖱️ Sensibilidad de Cámara (Ctrl / Arrastre)</b>
+            <span>Velocidad de giro horizontal y vertical (<span id="lbl-cam-sens">100%</span>).</span>
+          </div>
+          <input class="setting-range" type="range" id="opt-cam-sens" min="40" max="200" step="10" value="100" aria-label="Sensibilidad de cámara">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>↕️ Invertir Eje Y de Cámara</b>
+            <span>Invierte el movimiento vertical al girar con ratón o bloqueo Ctrl.</span>
+          </div>
+          <button class="setting-toggle" type="button" id="opt-invert-y" role="switch" aria-checked="false"></button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>📊 Monitor de FPS en Vivo</b>
+            <span>Muestra cuadros por segundo reales desde el bucle principal.</span>
+          </div>
+          <button class="setting-toggle" type="button" id="opt-fps" role="switch" aria-checked="false"></button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>📰 Feed Compacto de Actividad</b>
+            <span>Historial discreto de sucesos recientes bajo la píldora musical.</span>
+          </div>
+          <button class="setting-toggle on" type="button" id="opt-feed" role="switch" aria-checked="true"></button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>⚡ Barra Rápida de Poderes (X–K)</b>
+            <span>Muestra los 10 botones de poder con animación real de recarga.</span>
+          </div>
+          <button class="setting-toggle" type="button" id="opt-powerbar" role="switch" aria-checked="false"></button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>🎞️ Viñeta Cinematográfica</b>
+            <span>Sombrea los bordes según el clima y la arena del jefe activo.</span>
+          </div>
+          <button class="setting-toggle on" type="button" id="opt-vignette" role="switch" aria-checked="true"></button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>🌓 Alto Contraste en Tarjetas</b>
+            <span>Oscurece los fondos del HUD para lectura máxima bajo sol.</span>
+          </div>
+          <button class="setting-toggle" type="button" id="opt-contrast" role="switch" aria-checked="false"></button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>✨ Reducir Destellos Fuertes</b>
+            <span>Suaviza flashes de glitch, impactos y cinemáticas para mayor comodidad visual.</span>
+          </div>
+          <button class="setting-toggle" type="button" id="opt-reduce-flash" role="switch" aria-checked="false"></button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <b>🔤 Subtítulos y Diálogos Grandes</b>
+            <span>Aumenta el tamaño de lectura en diálogos RPG y cinemáticas.</span>
+          </div>
+          <button class="setting-toggle" type="button" id="opt-subtitles-large" role="switch" aria-checked="false"></button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button class="choice-btn" type="button" id="btn-reset-settings">🔄 Restaurar Valores</button>
+        <button class="choice-btn accent" type="button" data-close-modal="settings-modal">Guardar y Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 7: MENÚ DE PAUSA CENTRAL (#pause-modal — TECLA ESC)
+       ======================================================================== -->
+  <div id="pause-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-modal-title">
+    <div class="modal-box" style="max-width:540px;text-align:center;">
+      <div class="ending-badge" style="margin-bottom:6px;">CBTIS 011 • PAUSA</div>
+      <h3 id="pause-modal-title" style="border-bottom:none;margin-bottom:6px;">⏸️ Juego en Pausa</h3>
+      <div id="pause-live-summary">
+        📍 Zona: Entrada Alfredo Eguiarte • 💵 $150 • ⭐ Rep: 0
+      </div>
+
+      <div class="pause-menu-stack">
+        <button class="pause-action-btn primary" type="button" id="btn-pause-resume">▶ Reanudar Aventura [Esc]</button>
+        <button class="pause-action-btn" type="button" data-open-modal="phone-modal">📱 Celular 011 (L)</button>
+        <button class="pause-action-btn" type="button" data-pause-jump="btn-shop">🛒 Tienda (B)</button>
+        <button class="pause-action-btn" type="button" id="btn-pause-quicksave">💾 Guardado Rápido</button>
+        <button class="pause-action-btn" type="button" data-open-modal="settings-modal">⚙️ Ajustes y HUD</button>
+        <button class="pause-action-btn" type="button" data-open-modal="help-modal">❓ Controles (H)</button>
+        <button class="pause-action-btn" type="button" data-pause-jump="btn-unstuck">🧭 Destrabar (R)</button>
+        <button class="pause-action-btn" type="button" id="btn-pause-restart" style="grid-column:1 / -1;border-color:rgba(230,57,70,0.65);color:#ffadad;">🔄 Reiniciar Partida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 8: CONFIRMACIÓN SEGURA EN 2 PASOS (#confirm-modal)
+       ======================================================================== -->
+  <div id="confirm-modal" class="modal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="modal-box">
+      <h3 id="confirm-title" style="margin-bottom:8px;">Confirmar acción</h3>
+      <p id="confirm-message" style="font-size:0.84rem;color:#e2e8f0;line-height:1.5;margin-bottom:16px;">¿Seguro que deseas continuar?</p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="choice-btn" type="button" id="btn-confirm-cancel">Cancelar</button>
+        <button class="choice-btn danger" type="button" id="btn-confirm-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PANTALLA DE INICIO Y SELECTOR DE PROTAGONISTA (#start-modal)
+       ======================================================================== -->
+  <div id="start-modal" role="dialog" aria-modal="true" aria-labelledby="start-title-heading">
+    <div class="badge-indie">Hermosillo, Sonora • Edición Unificada v8</div>
+    <h1 class="title-legend" id="start-title-heading">CBTIS 011: CAOS Y LEYENDAS</h1>
+    <p class="subtitle-legend">
+      Mundo abierto 3D en <b>5 Actos</b>: Campus CBTIS 011, Gran Domo, Voleibol 2v2, Skatepark 011, Plaza Dila, Billar Bola 8 Pro, El Centro, Inframundo, Túnel Topo y La Luna.
+    </p>
+
+    <div class="char-grid" role="radiogroup" aria-label="Elige tu protagonista inicial">
+      <div class="char-card selected" data-char="0" role="radio" aria-checked="true" tabindex="0">
+        <div class="portrait-wrap"><canvas data-pchar="0" width="96" height="96"></canvas></div>
+        <div class="char-name">Jesús</div>
+        <div class="char-tag">✨ El Papi God</div>
+        <div class="char-desc">Sudadera gris carbón, aura dorada, conoce los secretos y gana +20% reputación.</div>
+        <div class="char-stats-mini" aria-hidden="true">
+          <div class="char-stat-line"><span>Carisma</span><div class="char-stat-track"><div class="char-stat-fill" style="width:95%;"></div></div></div>
+          <div class="char-stat-line"><span>Combate</span><div class="char-stat-track"><div class="char-stat-fill" style="width:86%;"></div></div></div>
+          <div class="char-stat-line"><span>Sigilo</span><div class="char-stat-track"><div class="char-stat-fill" style="width:76%;"></div></div></div>
+        </div>
+      </div>
+
+      <div class="char-card" data-char="1" role="radio" aria-checked="false" tabindex="0">
+        <div class="portrait-wrap"><canvas data-pchar="1" width="96" height="96"></canvas></div>
+        <div class="char-name">Alonso</div>
+        <div class="char-tag">💻 PC Gamer & Escoliosis</div>
+        <div class="char-desc">Capucha negra, lentes y postura gamer. +30% en ventas y protagonismo en el Acto V.</div>
+        <div class="char-stats-mini" aria-hidden="true">
+          <div class="char-stat-line"><span>Negocio</span><div class="char-stat-track"><div class="char-stat-fill" style="width:96%;"></div></div></div>
+          <div class="char-stat-line"><span>Combate</span><div class="char-stat-track"><div class="char-stat-fill" style="width:82%;"></div></div></div>
+          <div class="char-stat-line"><span>Velocidad</span><div class="char-stat-track"><div class="char-stat-fill" style="width:84%;"></div></div></div>
+        </div>
+      </div>
+
+      <div class="char-card" data-char="2" role="radio" aria-checked="false" tabindex="0">
+        <div class="portrait-wrap"><canvas data-pchar="2" width="96" height="96"></canvas></div>
+        <div class="char-name">Frank</div>
+        <div class="char-tag">🎮 Chill & Play 5</div>
+        <div class="char-desc">Polo rojo CBTIS 011, cae bien a todos. 25% desc. en tienda y menor sospecha ante Moto Moto.</div>
+        <div class="char-stats-mini" aria-hidden="true">
+          <div class="char-stat-line"><span>Descuento</span><div class="char-stat-track"><div class="char-stat-fill" style="width:94%;"></div></div></div>
+          <div class="char-stat-line"><span>Sigilo</span><div class="char-stat-track"><div class="char-stat-fill" style="width:92%;"></div></div></div>
+          <div class="char-stat-line"><span>Combate</span><div class="char-stat-track"><div class="char-stat-fill" style="width:80%;"></div></div></div>
+        </div>
+      </div>
+
+      <div class="char-card" data-char="3" role="radio" aria-checked="false" tabindex="0">
+        <div class="portrait-wrap"><canvas data-pchar="3" width="96" height="96"></canvas></div>
+        <div class="char-name">Rudolf</div>
+        <div class="char-tag">👀 Contactos & Abrazos</div>
+        <div class="char-desc">Conoce toda la prepa, abraza raro con G y detecta secretos y vendedores en el radar.</div>
+        <div class="char-stats-mini" aria-hidden="true">
+          <div class="char-stat-line"><span>Radar</span><div class="char-stat-track"><div class="char-stat-fill" style="width:98%;"></div></div></div>
+          <div class="char-stat-line"><span>Fuerza</span><div class="char-stat-track"><div class="char-stat-fill" style="width:90%;"></div></div></div>
+          <div class="char-stat-line"><span>Contactos</span><div class="char-stat-track"><div class="char-stat-fill" style="width:95%;"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;">
+      <button class="start-btn" type="button" id="btn-start-game">▶ Entrar al CBTIS 011</button>
+      <button class="choice-btn cyan" type="button" id="btn-continue-save" style="display:none;padding:13px 22px;border-radius:999px;font-size:0.9rem;">📂 Continuar Partida</button>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;">
+      <button class="choice-btn" type="button" data-open-modal="phone-modal">📱 Celular 011 y Bestiario</button>
+      <button class="choice-btn" type="button" data-open-modal="help-modal">🎮 Controles</button>
+      <button class="choice-btn" type="button" data-open-modal="settings-modal">⚙️ Ajustes</button>
+    </div>
+
+    <div class="controls-mini">
+      <kbd class="kbd-key">WASD</kbd> Mover •
+      <kbd class="kbd-key">Ctrl</kbd> Fijar Cámara •
+      <kbd class="kbd-key">Espacio</kbd> Doble Salto •
+      <kbd class="kbd-key">Shift</kbd> Esquive Perfecto •
+      <kbd class="kbd-key">Click</kbd>/<kbd class="kbd-key">F</kbd> Combate •
+      <kbd class="kbd-key">Tab</kbd> Fijar •
+      <kbd class="kbd-key">E</kbd> Interactuar •
+      <kbd class="kbd-key">L</kbd> Celular •
+      <kbd class="kbd-key">Esc</kbd> Pausa
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     CARGA EN ORDEN DE LOS 6 MÓDULOS JS DEL PROYECTO
+     ========================================================================== -->
+<script src="js/core/time_manager.js"></script>
+<script src="js/core/neon_vfx_engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/personajes.js"></script>
+<script src="js/cinematicas.js"></script>
+<script src="js/main.js"></script>
+<script src="js/mejoras_y_pulimiento.js"></script>
+<script src="js/sukuna/sukuna_audio.js"></script>
+<script src="js/sukuna/sukuna_shrine.js"></script>
+<script src="js/sukuna/sukuna_slashes.js"></script>
+<script src="js/sukuna/sukuna_cinematic.js"></script>
+<script src="js/sukuna/sukuna_integration.js"></script>
+<script src="js/dio/dio_audio.js"></script>
+<script src="js/dio/dio_models.js"></script>
+<script src="js/dio/dio_vfx.js"></script>
+<script src="js/dio/dio_ai.js"></script>
+<script src="js/dio/dio_cinematics.js"></script>
+<script src="js/dio/dio_integration.js"></script>
+<script src="js/kamehameha/kamehameha_fullpower.js"></script>
+<script src="js/core/mod_menu_master.js"></script>
+
+<!-- ==========================================================================
+     CONTROLADOR UI UNIFICADO v8 (SIN BUCLES DUPLICADOS)
+     ========================================================================== -->
+<script id="v8-ui-controller">
+(function () {
+  'use strict';
+
+  const SETTINGS_KEY = 'cbtis011_v8_settings';
+  const LEGACY_SETTINGS_KEY = 'cbtis011_definitive_settings_v2';
+  const SAVE_PREFIX = 'cbtis011_save_v2_slot_';
+
+  const DEFAULT_SETTINGS = {
+    gfx: 'medium',
+    fps: false,
+    feed: true,
+    powerbar: false,
+    vignette: true,
+    contrast: false,
+    reduceFlash: false,
+    subtitlesLarge: false,
+    hudScale: 'normal',
+    camSens: 100,
+    invertY: false,
+    masterVol: 100,
+    musicVol: 100,
+    sfxVol: 100
+  };
+
+  let settings = loadSettings();
+  let mainLoopAttached = false;
+  let currentContextMode = 'foot';
+  let currentShopFilter = 'all';
+  let confirmCallback = null;
+  let lastAnnouncedAct = 0;
+
+  let hitMarkerTimeout = null;
+  let dodgeBannerTimeout = null;
+  let nearMissTimeout = null;
+  let runtimeErrTimeout = null;
+  const dmgArcTimeouts = {};
+
+  const ALL_MODAL_IDS = [
+    'shop-modal', 'journal-modal', 'help-modal', 'ending-modal',
+    'phone-modal', 'settings-modal', 'pause-modal', 'confirm-modal'
+  ];
+
+  const BOOT_TIPS = [
+    '<b>CÁMARA PC:</b> Pulsa <b>Ctrl</b> para fijar o soltar el ratón y girar la cámara suavemente en 3ra o 1ra persona.',
+    '<b>5 ACTOS:</b> Acto I (Fer) → Acto II (Hulk Rudolf) → Acto III (Electro Mateo) → Acto IV (Fuga e Inframundo) → Acto V (Alonso).',
+    '<b>ESQUIVE PERFECTO:</b> Pulsa <b>Shift</b> justo antes de un impacto para activar cámara lenta breve y bono de daño.',
+    '<b>ECONOMÍA 011:</b> Cambia a <b>Frank (F3)</b> antes de abrir la Tienda (<b>B</b>) para activar su 25% de descuento.',
+    '<b>EL CALACA:</b> Cuando aparezca el aviso de <b>huesos azules</b> en la barra del jefe, quédate completamente quieto.',
+    '<b>RESPALDO:</b> Abre <b>Celular 011 (L) → Guardado</b> para exportar o importar tu partida en formato JSON.'
+  ];
+
+  function loadSettings() {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY) || localStorage.getItem(LEGACY_SETTINGS_KEY);
+      return raw ? Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw)) : Object.assign({}, DEFAULT_SETTINGS);
+    } catch (e) {
+      return Object.assign({}, DEFAULT_SETTINGS);
+    }
+  }
+
+  function saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+  }
+
+  function announceSR(message) {
+    const el = document.getElementById('sr-announcer');
+    if (!el || !message) return;
+    el.textContent = '';
+    setTimeout(() => { el.textContent = String(message); }, 30);
+  }
+
+  /* ------------------------------------------------------------------------
+     1. DIAGNÓSTICO DE ARRANQUE, ERRORES WEBGL Y CAPTURA RUNTIME
+     ------------------------------------------------------------------------ */
+  function showWebGLError(detail) {
+    const ov = document.getElementById('webgl-error-overlay');
+    const txt = document.getElementById('webgl-err-detail');
+    if (txt && detail) txt.textContent = detail;
+    if (ov) ov.classList.add('open');
+  }
+
+  function testWebGLSupport() {
+    try {
+      const probe = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (probe.getContext('webgl') || probe.getContext('experimental-webgl')));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setBootChip(id, ok) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('ready', 'fail');
+    el.classList.add(ok ? 'ready' : 'fail');
+  }
+
+  function showRuntimeErrorToast(msg) {
+    const toast = document.getElementById('runtime-error-toast');
+    const text = document.getElementById('runtime-error-text');
+    if (!toast || !text) return;
+    text.textContent = String(msg || 'Ocurrió un aviso en ejecución.').slice(0, 140);
+    toast.classList.add('show');
+    clearTimeout(runtimeErrTimeout);
+    runtimeErrTimeout = setTimeout(() => toast.classList.remove('show'), 7000);
+  }
+
+  const btnDismissErr = document.getElementById('btn-dismiss-runtime-err');
+  if (btnDismissErr) {
+    btnDismissErr.addEventListener('click', () => {
+      const t = document.getElementById('runtime-error-toast');
+      if (t) t.classList.remove('show');
+    });
+  }
+
+  window.addEventListener('error', (ev) => {
+    if (ev && ev.message && !/ResizeObserver/i.test(ev.message)) {
+      showRuntimeErrorToast(`Aviso JS: ${ev.message}`);
+    }
+  });
+  window.addEventListener('unhandledrejection', (ev) => {
+    const reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Promesa rechazada';
+    showRuntimeErrorToast(`Aviso async: ${reason}`);
+  });
+
+  function runBootDiagnostics() {
+    const hasThree = typeof window.THREE !== 'undefined';
+    const hasWebGL = testWebGLSupport();
+    setBootChip('chk-three', hasThree && hasWebGL);
+    setBootChip('chk-audio', typeof window.audio !== 'undefined');
+    setBootChip('chk-mapa', typeof window.buildCampus === 'function');
+    setBootChip('chk-pers', typeof window.buildCharMesh === 'function');
+    setBootChip('chk-cine', typeof window.phone011 !== 'undefined');
+    setBootChip('chk-main', typeof window.startMainLoop === 'function');
+    setBootChip('chk-u10', typeof window.U10 !== 'undefined');
+    setBootChip('chk-ui', true);
+
+    if (!hasThree) {
+      showWebGLError('Three.js no se cargó desde el CDN. Revisa tu conexión a internet e intenta recargar.');
+      return false;
+    }
+    if (!hasWebGL) {
+      showWebGLError('Tu navegador o dispositivo no tiene WebGL habilitado. Activa la aceleración por hardware para jugar.');
+      return false;
+    }
+    return true;
+  }
+
+  const bootSplash = document.getElementById('boot-splash');
+  const bootFill = document.getElementById('boot-progress-fill');
+  const bootPct = document.getElementById('boot-pct-label');
+  const bootStage = document.getElementById('boot-stage-label');
+  const bootTip = document.getElementById('boot-tip-text');
+
+  if (bootTip) bootTip.innerHTML = BOOT_TIPS[Math.floor(Math.random() * BOOT_TIPS.length)];
+
+  function setBootProgress(pct, label) {
+    if (bootFill) bootFill.style.width = `${pct}%`;
+    if (bootPct) bootPct.textContent = `${pct}%`;
+    if (bootStage && label) bootStage.textContent = label;
+  }
+
+  setBootProgress(28, 'Verificando WebGL y estilos...');
+  setTimeout(() => setBootProgress(62, 'Cargando campus de Hermosillo...'), 110);
+  setTimeout(() => setBootProgress(88, 'Sincronizando módulos y elenco...'), 260);
+
+  window.addEventListener('load', () => {
+    const ok = runBootDiagnostics();
+    setBootProgress(100, ok ? '¡Plantel listo!' : 'Se detectó un problema 3D');
+    refreshContinueButton();
+    if (ok) {
+      setTimeout(() => { if (bootSplash) bootSplash.classList.add('boot-done'); }, 360);
+    } else if (bootSplash) {
+      bootSplash.classList.add('boot-done');
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     2. GESTOR DE MODALES, PESTAÑAS Y CONFIRMACIÓN SEGURA EN 2 PASOS
+     ------------------------------------------------------------------------ */
+  function askConfirm(title, message, onYes) {
+    const m = document.getElementById('confirm-modal');
+    const t = document.getElementById('confirm-title');
+    const msg = document.getElementById('confirm-message');
+    if (!m || !t || !msg) {
+      if (onYes && confirm(message)) onYes();
+      return;
+    }
+    t.textContent = title || 'Confirmar acción';
+    msg.textContent = message || '¿Seguro que deseas continuar?';
+    confirmCallback = typeof onYes === 'function' ? onYes : null;
+    m.classList.add('open');
+  }
+
+  function closeConfirmModal() {
+    const m = document.getElementById('confirm-modal');
+    if (m) m.classList.remove('open');
+    confirmCallback = null;
+  }
+
+  const btnConfirmCancel = document.getElementById('btn-confirm-cancel');
+  if (btnConfirmCancel) btnConfirmCancel.addEventListener('click', closeConfirmModal);
+
+  const btnConfirmOk = document.getElementById('btn-confirm-ok');
+  if (btnConfirmOk) {
+    btnConfirmOk.addEventListener('click', () => {
+      const fn = confirmCallback;
+      closeConfirmModal();
+      if (fn) fn();
+    });
+  }
+
+  function closeAllModals() {
+    closeConfirmModal();
+    ALL_MODAL_IDS.forEach(id => {
+      if (id === 'confirm-modal') return;
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('open');
+    });
+    document.body.classList.remove('modal-open', 'paused-modal');
+  }
+
+  function openModalById(id) {
+    if (id === 'confirm-modal') return;
+    if (document.pointerLockElement) {
+      try { document.exitPointerLock(); } catch (e) {}
+    }
+    closeAllModals();
+    const m = document.getElementById(id);
+    if (!m) return;
+
+    if (id === 'pause-modal') {
+      refreshPauseSummary();
+      document.body.classList.add('paused-modal');
+    }
+    if (id === 'phone-modal') {
+      renderTrophiesWall();
+      refreshSaveSlotsUI();
+      refreshPhoneDynamicState();
+      refreshCollectiblesUI();
+      if (window.phone011 && typeof window.phone011.render === 'function') window.phone011.render();
+    }
+    if (id === 'shop-modal') {
+      setTimeout(applyShopFilter, 30);
+    }
+
+    m.classList.add('open');
+    document.body.classList.add('modal-open');
+    announceSR(`Ventana abierta: ${m.getAttribute('aria-labelledby') || id}`);
+  }
+
+  function closeModalById(id) {
+    const m = document.getElementById(id);
+    if (m) m.classList.remove('open');
+    if (id === 'pause-modal') document.body.classList.remove('paused-modal');
+    const anyOpen = ALL_MODAL_IDS.some(mid => {
+      const el = document.getElementById(mid);
+      return el && el.classList.contains('open');
+    });
+    if (!anyOpen) document.body.classList.remove('modal-open', 'paused-modal');
+  }
+
+  const btnPhone = document.getElementById('btn-phone');
+  if (btnPhone) btnPhone.addEventListener('click', () => openModalById('phone-modal'));
+  const btnPause = document.getElementById('btn-pause');
+  if (btnPause) btnPause.addEventListener('click', () => openModalById('pause-modal'));
+
+  document.querySelectorAll('[data-open-modal]').forEach(btn => {
+    btn.addEventListener('click', () => openModalById(btn.getAttribute('data-open-modal')));
+  });
+  document.querySelectorAll('[data-close-modal]').forEach(btn => {
+    btn.addEventListener('click', () => closeModalById(btn.getAttribute('data-close-modal')));
+  });
+
+  ['phone-modal', 'settings-modal', 'pause-modal', 'confirm-modal'].forEach(id => {
+    const ov = document.getElementById(id);
+    if (ov) {
+      ov.addEventListener('click', e => {
+        if (e.target === ov) {
+          if (id === 'confirm-modal') closeConfirmModal();
+          else closeModalById(id);
+        }
+      });
+    }
+  });
+
+  document.querySelectorAll('[data-pause-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-pause-jump');
+      closeModalById('pause-modal');
+      const targetBtn = document.getElementById(targetId);
+      if (targetBtn) targetBtn.click();
+    });
+  });
+
+  const btnPauseResume = document.getElementById('btn-pause-resume');
+  if (btnPauseResume) btnPauseResume.addEventListener('click', () => closeModalById('pause-modal'));
+
+  const btnPauseQuickSave = document.getElementById('btn-pause-quicksave');
+  if (btnPauseQuickSave) {
+    btnPauseQuickSave.addEventListener('click', () => {
+      saveSlotUnified(1);
+      pushActivityFeed('💾 Guardado rápido en Ranura 1', 'power');
+    });
+  }
+
+  const btnPauseRestart = document.getElementById('btn-pause-restart');
+  if (btnPauseRestart) {
+    btnPauseRestart.addEventListener('click', () => {
+      askConfirm(
+        '🔄 Reiniciar Partida',
+        'Perderás el progreso que no hayas guardado en alguna ranura o exportado en JSON. ¿Seguro que quieres reiniciar?',
+        () => location.reload()
+      );
+    });
+  }
+
+  const btnPhoneOpenU10 = document.getElementById('btn-phone-open-u10');
+  if (btnPhoneOpenU10) {
+    btnPhoneOpenU10.addEventListener('click', () => {
+      closeModalById('phone-modal');
+      if (window.U10 && window.U10.commandCenter) {
+        window.U10.commandCenter.show('travel');
+      } else if (typeof window.showToast === 'function') {
+        window.showToast('⚡ El Centro de Viaje Rápido se habilita al entrar al juego.', '#4cc9f0');
+      }
+    });
+  }
+
+  const btnPhoneUnstuck = document.getElementById('btn-phone-unstuck');
+  if (btnPhoneUnstuck) {
+    btnPhoneUnstuck.addEventListener('click', () => {
+      closeModalById('phone-modal');
+      if (typeof window.unstuckPlayer === 'function') window.unstuckPlayer();
+    });
+  }
+
+  // Pestañas universales (.aaa-tab-bar)
+  document.querySelectorAll('.aaa-tab-bar').forEach(bar => {
+    const group = bar.getAttribute('data-tab-group');
+    const btns = bar.querySelectorAll('.aaa-tab-btn');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab-target');
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll(`[data-tab-panel="${group}"]`).forEach(p => {
+          p.classList.toggle('active', p.id === target);
+        });
+        if (target === 'phone-map') refreshCollectiblesUI();
+        if (target === 'phone-trophies') renderTrophiesWall();
+        if (target === 'phone-saves') refreshSaveSlotsUI();
+        if (target === 'phone-talents') refreshPhoneDynamicState();
+      });
+    });
+  });
+
+  // Filtros de la Tienda (#shop-filter-bar)
+  function classifyShopRow(row) {
+    const txt = (row.textContent || '').toLowerCase();
+    if (/kameja|genkidama/.test(txt)) return 'ultimates';
+    if (/bat|resortera|sodaboom|blaster|arma\s*[2-5]/.test(txt)) return 'weapons';
+    return 'consumables';
+  }
+
+  function applyShopFilter() {
+    const rows = document.querySelectorAll('#shop-list .shop-item');
+    rows.forEach(row => {
+      const cat = classifyShopRow(row);
+      row.style.display = (currentShopFilter === 'all' || currentShopFilter === cat) ? '' : 'none';
+    });
+  }
+
+  document.querySelectorAll('[data-shop-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentShopFilter = btn.getAttribute('data-shop-filter') || 'all';
+      document.querySelectorAll('[data-shop-filter]').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('accent', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      applyShopFilter();
+    });
+  });
+
+  const shopListEl = document.getElementById('shop-list');
+  if (shopListEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(() => applyShopFilter()).observe(shopListEl, { childList: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. CONTROL DE CÁMARA CON TECLA CTRL (POINTER LOCK PC) + ZONA MÓVIL
+     ------------------------------------------------------------------------ */
+  function toggleCtrlPointerLock() {
+    const canvasEl = document.getElementById('three-canvas');
+    const startModal = document.getElementById('start-modal');
+    const startVisible = startModal && !startModal.classList.contains('hidden');
+    if (!canvasEl || startVisible || document.body.classList.contains('modal-open') || document.body.classList.contains('dialogue-open') || document.body.classList.contains('cinematic-mode')) {
+      return;
+    }
+    try {
+      if (document.pointerLockElement === canvasEl) {
+        document.exitPointerLock();
+      } else if (typeof canvasEl.requestPointerLock === 'function') {
+        canvasEl.requestPointerLock();
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener('pointerlockchange', () => {
+    const locked = document.pointerLockElement === document.getElementById('three-canvas');
+    document.body.classList.toggle('pointer-locked', locked);
+    const txt = document.getElementById('ctrl-lock-txt');
+    const dot = document.getElementById('ctrl-lock-dot');
+    if (txt) txt.textContent = locked ? 'CÁMARA FIJA • CTRL/Esc soltar' : 'CTRL: Fijar cámara';
+    if (dot) dot.textContent = locked ? '🔒' : '🖱️';
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (document.pointerLockElement !== document.getElementById('three-canvas')) return;
+    if (document.body.classList.contains('modal-open') || document.body.classList.contains('dialogue-open') || document.body.classList.contains('cinematic-mode')) return;
+
+    const sens = (settings.camSens || 100) / 100;
+    const invY = settings.invertY ? -1 : 1;
+    const dx = (e.movementX || 0) * 0.0048 * sens;
+    const dy = (e.movementY || 0) * 0.0040 * sens * invY;
+
+    if (typeof window.UIController.onPointerLook === 'function') {
+      window.UIController.onPointerLook(dx, dy);
+    } else if (typeof window.applyCameraDelta === 'function') {
+      window.applyCameraDelta(dx, dy);
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    const startModal = document.getElementById('start-modal');
+    const startVisible = startModal && !startModal.classList.contains('hidden');
+
+    if (e.code === 'Escape') {
+      const conf = document.getElementById('confirm-modal');
+      if (conf && conf.classList.contains('open')) {
+        closeConfirmModal();
+        e.stopImmediatePropagation();
+        return;
+      }
+      const anyOpen = ALL_MODAL_IDS.some(id => {
+        const m = document.getElementById(id);
+        return m && m.classList.contains('open');
+      });
+      if (anyOpen) {
+        closeAllModals();
+        return;
+      }
+      if (!startVisible && !document.pointerLockElement && typeof window.phone011 === 'undefined') {
+        openModalById('pause-modal');
+      }
+      return;
+    }
+
+    if ((e.code === 'ControlLeft' || e.code === 'ControlRight') && !e.repeat && !e.altKey && !e.metaKey) {
+      toggleCtrlPointerLock();
+      return;
+    }
+
+    if (e.code === 'KeyL' && !startVisible && typeof window.phone011 === 'undefined') {
+      const pm = document.getElementById('phone-modal');
+      if (pm && pm.classList.contains('open')) closeModalById('phone-modal');
+      else openModalById('phone-modal');
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     4. CONTROLES TÁCTILES DE CONDUCCIÓN (PUENTE A TECLAS EN AUTO DEPORTIVO V8)
+     ------------------------------------------------------------------------ */
+  function dispatchVirtualKey(code, isDown) {
+    try {
+      window.dispatchEvent(new KeyboardEvent(isDown ? 'keydown' : 'keyup', { code, bubbles: true }));
+    } catch (e) {}
+  }
+
+  function bindHoldButton(btnId, keyCode) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    const press = (ev) => { ev.preventDefault(); ev.stopPropagation(); dispatchVirtualKey(keyCode, true); };
+    const release = (ev) => { ev.preventDefault(); ev.stopPropagation(); dispatchVirtualKey(keyCode, false); };
+    btn.addEventListener('pointerdown', press);
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('pointerleave', release);
+  }
+
+  bindHoldButton('mob-gas', 'KeyW');
+  bindHoldButton('mob-brake', 'KeyS');
+  bindHoldButton('mob-steer-left', 'KeyA');
+  bindHoldButton('mob-steer-right', 'KeyD');
+  bindHoldButton('mob-car-nitro', 'ShiftLeft');
+  bindHoldButton('mob-car-fire', 'KeyF');
+
+  const btnCarEmp = document.getElementById('mob-car-emp');
+  if (btnCarEmp) {
+    btnCarEmp.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      if (window.U10 && window.U10.carCombat && typeof window.U10.carCombat.triggerCarEMP === 'function') {
+        window.U10.carCombat.triggerCarEMP();
+      } else {
+        dispatchVirtualKey('KeyQ', true);
+        setTimeout(() => dispatchVirtualKey('KeyQ', false), 60);
+      }
+    });
+  }
+
+  const btnCarExit = document.getElementById('mob-car-exit');
+  if (btnCarExit) {
+    btnCarExit.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      if (typeof window.exitCar === 'function') window.exitCar();
+      else {
+        dispatchVirtualKey('KeyE', true);
+        setTimeout(() => dispatchVirtualKey('KeyE', false), 60);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. GUARDADO UNIFICADO (3 RANURAS + EXPORTAR/IMPORTAR JSON + CONTINUAR)
+     ------------------------------------------------------------------------ */
+  function readSlotInfo(slot) {
+    try {
+      if (window.U10 && window.U10.saveSystem && typeof window.U10.saveSystem.getSlotMeta === 'function') {
+        const meta = window.U10.saveSystem.getSlotMeta(Number(slot));
+        if (meta && meta.data) return meta;
+      }
+      const raw = localStorage.getItem(SAVE_PREFIX + slot);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return { corrupt: true };
+    }
+  }
+
+  function refreshSaveSlotsUI() {
+    [0, 1, 2, 3].forEach(slot => {
+      const metaEl = document.getElementById(`save-meta-${slot}`);
+      const card = document.querySelector(`.save-slot-card[data-slot="${slot}"]`);
+      if (!metaEl) return;
+      const d = readSlotInfo(slot);
+      if (card) card.classList.remove('occupied', 'corrupt');
+
+      if (!d) {
+        metaEl.textContent = slot === 0 ? 'Sin autoguardado aún' : 'Vacía — Lista para guardar';
+        return;
+      }
+      if (d.corrupt) {
+        if (card) card.classList.add('corrupt');
+        metaEl.textContent = 'Ranura dañada (usa Borrar)';
+        return;
+      }
+      if (card) card.classList.add('occupied');
+      const data = d.data || d;
+      const act = computeCurrentAct(data);
+      metaEl.textContent = `Nv.${data.level || 1} • $${data.money || 0} • Acto ${act} • ${d.savedLabel || d.savedAt || ''}`;
+    });
+  }
+
+  function saveSlotUnified(slot) {
+    const num = Number(slot);
+    if (window.U10 && window.U10.saveSystem && typeof window.U10.saveSystem.saveSlot === 'function') {
+      window.U10.saveSystem.saveSlot(num, false);
+    } else if (typeof window.saveGameToSlot === 'function') {
+      window.saveGameToSlot(num);
+    } else if (typeof window.state !== 'undefined') {
+      const snapshot = {
+        version: 3,
+        savedAt: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
+        data: {
+          level: state.level || 1,
+          money: state.money || 150,
+          rep: state.rep || 0,
+          charId: state.charId || 0,
+          bullyDefeated: !!state.bullyDefeated,
+          hulkDefeated: !!state.hulkDefeated,
+          electroDefeated: !!state.electroDefeated,
+          carChaseDone: !!state.carChaseDone,
+          hellQuestDone: !!state.hellQuestDone,
+          psychoAlonsoDefeated: !!state.psychoAlonsoDefeated
+        }
+      };
+      try { localStorage.setItem(SAVE_PREFIX + num, JSON.stringify(snapshot)); } catch (e) {}
+    }
+    const autoPill = document.getElementById('autosave-status-pill');
+    if (autoPill) autoPill.textContent = `Guardado ${new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })}`;
+    refreshSaveSlotsUI();
+    refreshContinueButton();
+  }
+
+  function loadSlotUnified(slot) {
+    const num = Number(slot);
+    if (window.U10 && window.U10.saveSystem && typeof window.U10.saveSystem.loadSlot === 'function') {
+      if (window.U10.saveSystem.loadSlot(num)) {
+        closeModalById('phone-modal');
+        return true;
+      }
+    } else if (typeof window.loadGameFromSlot === 'function') {
+      window.loadGameFromSlot(num);
+      closeModalById('phone-modal');
+      return true;
+    }
+    return false;
+  }
+
+  function findLatestSlot() {
+    let best = null;
+    [1, 2, 3, 0].forEach(slot => {
+      const meta = readSlotInfo(slot);
+      if (meta && !meta.corrupt && (meta.data || meta.level)) {
+        const ts = meta.savedAt && typeof meta.savedAt === 'number' ? meta.savedAt : (slot === 0 ? 0 : 1);
+        if (!best || ts > best.ts) best = { slot, ts, meta };
+      }
+    });
+    return best;
+  }
+
+  function refreshContinueButton() {
+    const btn = document.getElementById('btn-continue-save');
+    if (!btn) return;
+    const latest = findLatestSlot();
+    if (latest) {
+      const data = latest.meta.data || latest.meta;
+      btn.style.display = 'inline-flex';
+      btn.textContent = `📂 Continuar (R${latest.slot} • Nv.${data.level || 1})`;
+      btn.onclick = () => {
+        if (window.audio && typeof window.audio.init === 'function') window.audio.init();
+        if (!loadSlotUnified(latest.slot)) {
+          const startBtn = document.getElementById('btn-start-game');
+          if (startBtn) startBtn.click();
+        }
+      };
+    } else {
+      btn.style.display = 'none';
+    }
+  }
+
+  document.querySelectorAll('[data-save-slot]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const slot = btn.getAttribute('data-save-slot');
+      saveSlotUnified(slot);
+      pushActivityFeed(`💾 Partida guardada en Ranura ${slot}`, 'power');
+    });
+  });
+
+  document.querySelectorAll('[data-load-slot]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const slot = btn.getAttribute('data-load-slot');
+      if (!loadSlotUnified(slot)) {
+        pushActivityFeed(`📂 Ranura ${slot} vacía o sin cargar`, 'boss');
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-clear-slot]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const slot = btn.getAttribute('data-clear-slot');
+      askConfirm('🗑️ Borrar Ranura', `¿Seguro que quieres eliminar el guardado de la Ranura ${slot}?`, () => {
+        if (window.U10 && window.U10.saveSystem) window.U10.saveSystem.deleteSlot(Number(slot));
+        try { localStorage.removeItem(SAVE_PREFIX + slot); } catch (e) {}
+        refreshSaveSlotsUI();
+        refreshContinueButton();
+      });
+    });
+  });
+
+  // Exportar JSON
+  const btnExportJson = document.getElementById('btn-export-json');
+  if (btnExportJson) {
+    btnExportJson.addEventListener('click', () => {
+      try {
+        const bundle = {
+          app: 'cbtis011-caos-leyendas',
+          exportedAt: new Date().toISOString(),
+          settings,
+          slots: {
+            0: readSlotInfo(0),
+            1: readSlotInfo(1),
+            2: readSlotInfo(2),
+            3: readSlotInfo(3)
+          }
+        };
+        if (window.U10 && window.U10.saveSystem && window.state && window.state.started) {
+          bundle.liveSnapshot = window.U10.saveSystem.serializeState();
+        }
+        const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cbtis011-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        pushActivityFeed('⬇️ Respaldo JSON exportado', 'money');
+      } catch (e) {
+        showRuntimeErrorToast('No se pudo exportar el archivo JSON.');
+      }
+    });
+  }
+
+  // Importar JSON
+  const btnImportJson = document.getElementById('btn-import-json');
+  const inpImportJson = document.getElementById('input-import-json');
+  if (btnImportJson && inpImportJson) {
+    btnImportJson.addEventListener('click', () => inpImportJson.click());
+    inpImportJson.addEventListener('change', () => {
+      const file = inpImportJson.files && inpImportJson.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          if (!parsed || parsed.app !== 'cbtis011-caos-leyendas') {
+            showRuntimeErrorToast('El archivo no corresponde a un respaldo de CBTIS 011.');
+            return;
+          }
+          if (parsed.slots) {
+            [0, 1, 2, 3].forEach(slot => {
+              const sData = parsed.slots[slot];
+              if (sData && !sData.corrupt) {
+                const key = (window.U10 && window.U10.CONFIG ? window.U10.CONFIG.SAVE_PREFIX : SAVE_PREFIX) + slot;
+                localStorage.setItem(key, JSON.stringify(sData));
+              }
+            });
+          }
+          if (parsed.settings) {
+            settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings);
+            saveSettings();
+            applySettings();
+          }
+          refreshSaveSlotsUI();
+          refreshContinueButton();
+          pushActivityFeed('⬆️ Respaldo JSON importado correctamente', 'money');
+        } catch (e) {
+          showRuntimeErrorToast('No se pudo leer el respaldo JSON.');
+        } finally {
+          inpImportJson.value = '';
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. RASTREADOR DE 5 ACTOS, TALENTOS, COLECCIONABLES Y LOGROS
+     ------------------------------------------------------------------------ */
+  function computeCurrentAct(st) {
+    if (!st) return 1;
+    if (st.hellQuestDone || st.carChaseDone) return 5;
+    if (st.electroDefeated) return 4;
+    if (st.hulkDefeated) return 3;
+    if (st.bullyDefeated || st.explosionDone) return 2;
+    return 1;
+  }
+
+  function refreshActTrackerUI() {
+    const st = typeof window.state !== 'undefined' ? window.state : null;
+    const act = computeCurrentAct(st);
+    const allDone = !!(st && st.psychoAlonsoDefeated);
+    document.body.setAttribute('data-act', String(act));
+
+    for (let i = 1; i <= 5; i++) {
+      const dot = document.getElementById(`act-dot-${i}`);
+      const badge = document.getElementById(`act${i}-badge`);
+      const isDone = allDone || i < act;
+      const isCurrent = !allDone && i === act;
+      if (dot) {
+        dot.classList.toggle('done', isDone);
+        dot.classList.toggle('current', isCurrent);
+      }
+      if (badge) {
+        badge.textContent = isDone ? 'Completado' : (isCurrent ? 'En Curso' : 'Pendiente');
+      }
+    }
+
+    if (lastAnnouncedAct && lastAnnouncedAct !== act && st && st.started) {
+      announceSR(`Avanzaste al Acto ${act}`);
+      spawnRewardBurst(`🎬 ¡ACTO ${act} DESBLOQUEADO!`);
+    }
+    lastAnnouncedAct = act;
+  }
+
+  function renderPhoneTalents() {
+    const grid = document.getElementById('talents-grid');
+    const u10 = window.U10;
+    if (!grid || !u10 || !u10.talents || !u10.cosmetics) return;
+    if (typeof u10.ensureStateFields === 'function') u10.ensureStateFields();
+
+    const maxRank = (u10.CONFIG && u10.CONFIG.TALENTS_MAX_RANK) || 5;
+    const talentCards = u10.talents.catalog.map(item => {
+      const rank = u10.talents.getRank(item.id);
+      const price = Math.round(item.costMoney * (1 + rank * 0.55));
+      let pips = '';
+      for (let i = 1; i <= maxRank; i++) {
+        pips += `<span class="talent-pip ${i <= rank ? 'filled' : ''}"></span>`;
+      }
+      return `<article class="codex-card">
+        <div class="codex-card-top"><div class="codex-card-title">${item.icon} ${item.name}</div><span class="codex-pill cyan">Nv. ${rank}/${maxRank}</span></div>
+        <div class="talent-pips-row">${pips}</div>
+        <p class="codex-text">${item.desc}</p>
+        <button class="choice-btn" type="button" data-phone-talent="${item.id}" ${rank >= maxRank ? 'disabled' : ''}>${rank >= maxRank ? 'Al máximo' : `Mejorar • 1 pt o $${price}`}</button>
+      </article>`;
+    }).join('');
+
+    const skinButtons = u10.cosmetics.skins.map(item => {
+      const owned = (state.unlockedSkins || []).includes(item.id);
+      const active = state.activeSkin === item.id;
+      const action = active ? 'Equipada' : (owned ? 'Equipar' : `$${item.price}`);
+      return `<button class="choice-btn" type="button" data-phone-skin="${item.id}" ${active ? 'disabled' : ''}>${item.name} • ${action}</button>`;
+    }).join('');
+
+    const auraButtons = u10.cosmetics.auras.map(item => {
+      const owned = (state.unlockedAuras || []).includes(item.id);
+      const active = state.activeAura === item.id;
+      const action = active ? 'Equipada' : (owned ? 'Equipar' : `$${item.price}`);
+      return `<button class="choice-btn" type="button" data-phone-aura="${item.id}" ${active ? 'disabled' : ''}>${item.name} • ${action}</button>`;
+    }).join('');
+
+    grid.innerHTML = `${talentCards}
+      <article class="codex-card" style="grid-column:1/-1"><div class="codex-card-title">👕 Skins 3D del Plantel</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:4px;">${skinButtons}</div></article>
+      <article class="codex-card" style="grid-column:1/-1"><div class="codex-card-title">✨ Auras Orbitales</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:4px;">${auraButtons}</div></article>`;
+
+    const panel = document.getElementById('phone-talents');
+    if (panel && !panel.dataset.systemsBound) {
+      panel.dataset.systemsBound = 'true';
+      panel.addEventListener('click', event => {
+        const button = event.target.closest('[data-phone-talent], [data-phone-skin], [data-phone-aura], [data-upgrade-talent]');
+        if (!button || !window.U10) return;
+        const legacyMap = { hp: 'vitality', dodge: 'agility', dmg: 'power' };
+        const talentId = button.dataset.phoneTalent || legacyMap[button.dataset.upgradeTalent];
+        if (talentId && window.U10.talents) window.U10.talents.upgrade(talentId);
+        if (button.dataset.phoneSkin && window.U10.cosmetics) window.U10.cosmetics.unlockOrEquipSkin(button.dataset.phoneSkin);
+        if (button.dataset.phoneAura && window.U10.cosmetics) window.U10.cosmetics.unlockOrEquipAura(button.dataset.phoneAura);
+        renderPhoneTalents();
+        refreshPhoneDynamicState();
+      });
+    }
+  }
+
+  function refreshPhoneDynamicState() {
+    refreshActTrackerUI();
+    renderPhoneTalents();
+    const money = (document.getElementById('hud-money') || {}).textContent || '150';
+    const lvl = (document.getElementById('hud-lvl') || {}).textContent || 'Nv.1';
+    const pill = document.getElementById('talent-points-pill');
+    if (pill) {
+      pill.textContent = typeof window.state !== 'undefined'
+        ? `⭐ ${state.talentPoints || 0} pts • $${money}`
+        : `${lvl} • $${money}`;
+    }
+
+    const headStatus = document.getElementById('phone-header-status');
+    if (headStatus && typeof window.state !== 'undefined') {
+      headStatus.textContent = `Hermosillo • Acto ${computeCurrentAct(state)}/5 • ${lvl} • $${money}`;
+    }
+
+    if (typeof window.state !== 'undefined') {
+      const loyalty = typeof window.getLoyaltyScore === 'function' ? window.getLoyaltyScore() : (state.loyaltyScore || 50);
+      const fill = document.getElementById('karma-meter-fill');
+      const lbl = document.getElementById('karma-status-label');
+      if (fill) fill.style.width = `${Math.max(5, Math.min(95, 100 - loyalty))}%`;
+      if (lbl) {
+        if (loyalty >= 65) lbl.textContent = `Lealtad Alta (${loyalty}%)`;
+        else if (loyalty <= 35) lbl.textContent = `Cizaña Alta (${100 - loyalty}%)`;
+        else lbl.textContent = `Equilibrado (${loyalty}/${100 - loyalty})`;
+      }
+    }
+  }
+
+  function refreshCollectiblesUI() {
+    if (typeof window.state === 'undefined') return;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('col-eggs', `${state.eggs ? state.eggs.size : 0}/28`);
+    set('col-clues', `${state.storyClues ? state.storyClues.size : 0}/4`);
+    set('col-dogs', `${state.dogsPetted ? state.dogsPetted.size : 0}/4`);
+    set('col-trash', `${state.bodoqueTrashFound || 0}/4`);
+    set('col-souls', `${state.hellSoulsFound || 0}/3`);
+    set('col-rocket', `${state.moonPartsSet ? state.moonPartsSet.size : 0}/3`);
+    set('col-pranks', `${state.pranksDone || 0}/5`);
+    set('col-weapons', `${Array.isArray(state.weapons) ? state.weapons.filter(Boolean).length : 1}/5`);
+  }
+
+  function refreshPauseSummary() {
+    const box = document.getElementById('pause-live-summary');
+    if (!box) return;
+    const zone = (document.getElementById('hud-zone') || {}).textContent || 'CBTIS 011';
+    const lvl = (document.getElementById('hud-lvl') || {}).textContent || 'Nv.1';
+    const money = (document.getElementById('hud-money') || {}).textContent || '150';
+    const rep = (document.getElementById('hud-rep') || {}).textContent || 'Rep: 0';
+    const eggs = (document.getElementById('hud-eggs') || {}).textContent || '0/28';
+    const activeCharBtn = document.querySelector('[data-switch].active');
+    const hero = activeCharBtn ? activeCharBtn.textContent.trim() : 'F1 Jesús';
+    const act = computeCurrentAct(typeof window.state !== 'undefined' ? window.state : null);
+    box.innerHTML =
+      `🧑‍🎓 <b>${hero}</b> (${lvl}) • 🎬 <b>Acto ${act}/5</b><br>` +
+      `📍 <b>${zone}</b><br>` +
+      `💵 <b>$${money}</b> • ⭐ <b>${rep}</b> • 🥚 <b>${eggs}</b>`;
+  }
+
+  const TROPHY_CATALOG = [
+    { id: 'started', icon: '🏫', name: 'Primer Día en el 011', desc: 'Entra al campus y comienza tu aventura en Hermosillo.', check: () => { const sm = document.getElementById('start-modal'); return sm && sm.classList.contains('hidden'); } },
+    { id: 'clues', icon: '🔎', name: 'Detective Guinda', desc: 'Reúne las 4 pistas del Acto I.', check: () => typeof state !== 'undefined' && state.storyClues && state.storyClues.size >= 4 },
+    { id: 'fer', icon: '🥊', name: 'Rey de las Canchas', desc: 'Derrota a Fer en el Acto I.', check: () => typeof state !== 'undefined' && !!state.bullyDefeated },
+    { id: 'hulk', icon: '☢️', name: 'Antídoto Gamma', desc: 'Cura a Hulk Rudolf en el Lab 102.', check: () => typeof state !== 'undefined' && !!state.hulkDefeated },
+    { id: 'electro', icon: '⚡', name: 'Pararrayos del 011', desc: 'Supera las 4 Fases de Electro Mateo.', check: () => typeof state !== 'undefined' && !!state.electroDefeated },
+    { id: 'hell', icon: '🔥', name: 'Azote del Inframundo', desc: 'Recupera las 3 boletas y vence al Señor Demonio.', check: () => typeof state !== 'undefined' && !!state.hellQuestDone },
+    { id: 'psycho', icon: '🧠', name: 'Ctrl+Alt+Supr', desc: 'Calma a Alonso Psicópata en el Acto V.', check: () => typeof state !== 'undefined' && !!state.psychoAlonsoDefeated },
+    { id: 'sans', icon: '💀', name: 'Sobreviviente del Juicio', desc: 'Supera al jefe secreto El Calaca.', check: () => typeof state !== 'undefined' && !!state.sansDefeated },
+    { id: 'moon', icon: '🌕', name: 'Conquistador Lunar', desc: 'Derrota al Emperador OVNI en La Luna.', check: () => typeof state !== 'undefined' && !!state.moonBossDefeated },
+    { id: 'mole', icon: '⛏️', name: 'Rey del Subsuelo', desc: 'Vence al Rey Topo en la alcantarilla.', check: () => typeof state !== 'undefined' && !!state.moleBossDefeated },
+    { id: 'rich', icon: '💵', name: 'Billetera Pesada', desc: 'Reúne $500 o más en efectivo.', check: () => Number((document.getElementById('hud-money') || {}).textContent || 0) >= 500 },
+    { id: 'baskets', icon: '🏀', name: 'Estrella de Canchas', desc: 'Encesta 3 canastas de básquetbol.', check: () => Number((document.getElementById('hud-baskets') || {}).textContent || 0) >= 3 },
+    { id: 'dogs', icon: '🐶', name: 'Amigo de la Jauría', desc: 'Acaricia a los 4 perritos de la entrada.', check: () => typeof state !== 'undefined' && state.dogsPetted && state.dogsPetted.size >= 4 },
+    { id: 'arsenal', icon: '🔫', name: 'Arsenal Completo', desc: 'Desbloquea al menos 3 armas.', check: () => document.querySelectorAll('#weapon-bar .wep-slot:not(.locked)').length >= 3 }
+  ];
+
+  function renderTrophiesWall() {
+    const grid = document.getElementById('trophies-grid');
+    const summary = document.getElementById('trophy-summary-pill');
+    if (!grid) return;
+    let unlockedCount = 0;
+    grid.innerHTML = TROPHY_CATALOG.map(tr => {
+      let ok = false;
+      try { ok = !!tr.check(); } catch (e) { ok = false; }
+      if (ok) unlockedCount++;
+      return `
+        <div class="trophy-card ${ok ? 'unlocked' : ''}">
+          <div class="trophy-icon-box">${ok ? tr.icon : '🔒'}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'Fredoka',sans-serif;font-size:0.86rem;color:${ok ? '#ffd166' : '#94a3b8'};">${tr.name}</div>
+            <div style="font-size:0.7rem;color:#cbd5e1;line-height:1.34;font-weight:700;">${tr.desc}</div>
+            <div style="font-size:0.6rem;font-weight:900;margin-top:2px;color:${ok ? '#06d6a0' : '#64748b'};">${ok ? '✅ DESBLOQUEADO' : '⏳ PENDIENTE'}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    if (summary) summary.textContent = `${unlockedCount} / ${TROPHY_CATALOG.length} Desbloqueados`;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. AJUSTES PERSISTENTES, MEZCLADOR DE AUDIO Y FEEDBACK DE GAME FEEL
+     ------------------------------------------------------------------------ */
+  function syncToggleUI(id, value) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('on', !!value);
+    el.setAttribute('aria-checked', value ? 'true' : 'false');
+  }
+
+  function applyAudioMixer() {
+    const lm = document.getElementById('lbl-vol-master');
+    const lmu = document.getElementById('lbl-vol-music');
+    const ls = document.getElementById('lbl-vol-sfx');
+    if (lm) lm.textContent = `${settings.masterVol}%`;
+    if (lmu) lmu.textContent = `${settings.musicVol}%`;
+    if (ls) ls.textContent = `${settings.sfxVol}%`;
+
+    if (typeof window.audio !== 'undefined' && window.audio) {
+      window.audio.masterScale = (settings.masterVol || 100) / 100;
+      window.audio.musicScale = (settings.musicVol || 100) / 100;
+      window.audio.sfxScale = (settings.sfxVol || 100) / 100;
+      document.body.classList.toggle('audio-muted', !!window.audio.muted || settings.masterVol === 0);
+    }
+  }
+
+  function applySettings() {
+    const perfEl = document.getElementById('perf-monitor');
+    const feedEl = document.getElementById('mini-activity-feed');
+    const pwrBar = document.getElementById('power-cooldowns-bar');
+    const perfMode = document.getElementById('perf-mode');
+
+    if (perfEl) perfEl.classList.toggle('visible', !!settings.fps);
+    if (feedEl) feedEl.classList.toggle('hidden-feed', !settings.feed);
+    if (pwrBar) pwrBar.classList.toggle('active', !!settings.powerbar);
+    if (perfMode) perfMode.textContent = String(settings.gfx || 'medium').toUpperCase();
+
+    document.body.classList.remove('gfx-low', 'gfx-high', 'hud-compact', 'hud-large');
+    if (settings.gfx === 'low') document.body.classList.add('gfx-low');
+    if (settings.gfx === 'high') document.body.classList.add('gfx-high');
+    if (settings.hudScale === 'compact') document.body.classList.add('hud-compact');
+    if (settings.hudScale === 'large') document.body.classList.add('hud-large');
+
+    document.body.classList.toggle('no-vignette', !settings.vignette);
+    document.body.classList.toggle('high-contrast-ui', !!settings.contrast);
+    document.body.classList.toggle('reduce-flash', !!settings.reduceFlash);
+    document.body.classList.toggle('subtitles-large', !!settings.subtitlesLarge);
+
+    syncToggleUI('opt-fps', settings.fps);
+    syncToggleUI('opt-feed', settings.feed);
+    syncToggleUI('opt-powerbar', settings.powerbar);
+    syncToggleUI('opt-vignette', settings.vignette);
+    syncToggleUI('opt-contrast', settings.contrast);
+    syncToggleUI('opt-invert-y', settings.invertY);
+    syncToggleUI('opt-reduce-flash', settings.reduceFlash);
+    syncToggleUI('opt-subtitles-large', settings.subtitlesLarge);
+
+    const selScale = document.getElementById('opt-hud-scale');
+    if (selScale) selScale.value = settings.hudScale;
+    const selGfx = document.getElementById('opt-gfx-quality');
+    if (selGfx) selGfx.value = settings.gfx;
+    const rngSens = document.getElementById('opt-cam-sens');
+    if (rngSens) rngSens.value = String(settings.camSens);
+    const lblSens = document.getElementById('lbl-cam-sens');
+    if (lblSens) lblSens.textContent = `${settings.camSens}%`;
+
+    const rM = document.getElementById('opt-vol-master'); if (rM) rM.value = String(settings.masterVol);
+    const rMu = document.getElementById('opt-vol-music'); if (rMu) rMu.value = String(settings.musicVol);
+    const rS = document.getElementById('opt-vol-sfx'); if (rS) rS.value = String(settings.sfxVol);
+
+    applyAudioMixer();
+    if (typeof window.applyGraphicsQuality === 'function') window.applyGraphicsQuality(settings.gfx);
+  }
+
+  [
+    ['opt-fps', 'fps'], ['opt-feed', 'feed'], ['opt-powerbar', 'powerbar'],
+    ['opt-vignette', 'vignette'], ['opt-contrast', 'contrast'],
+    ['opt-invert-y', 'invertY'], ['opt-reduce-flash', 'reduceFlash'],
+    ['opt-subtitles-large', 'subtitlesLarge']
+  ].forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', () => {
+      settings[key] = !settings[key];
+      saveSettings();
+      applySettings();
+    });
+  });
+
+  [['opt-hud-scale', 'hudScale'], ['opt-gfx-quality', 'gfx']].forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', () => {
+      settings[key] = el.value;
+      saveSettings();
+      applySettings();
+    });
+  });
+
+  [['opt-cam-sens', 'camSens'], ['opt-vol-master', 'masterVol'], ['opt-vol-music', 'musicVol'], ['opt-vol-sfx', 'sfxVol']].forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      settings[key] = Number(el.value);
+      saveSettings();
+      applySettings();
+    });
+  });
+
+  document.querySelectorAll('[data-audio-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (typeof window.audio !== 'undefined' && window.audio.setMode) {
+        window.audio.init();
+        window.audio.setMode(btn.getAttribute('data-audio-mode'));
+      }
+    });
+  });
+
+  const btnAudioBell = document.getElementById('btn-audio-bell');
+  if (btnAudioBell) {
+    btnAudioBell.addEventListener('click', () => {
+      if (typeof window.audio !== 'undefined') {
+        window.audio.init();
+        if (window.audio.playSchoolBell) window.audio.playSchoolBell();
+      }
+    });
+  }
+
+  const btnAudioMuteToggle = document.getElementById('btn-audio-mute-toggle');
+  if (btnAudioMuteToggle) {
+    btnAudioMuteToggle.addEventListener('click', () => {
+      if (typeof window.audio !== 'undefined') {
+        window.audio.init();
+        window.audio.muted = !window.audio.muted;
+        const mBtn = document.getElementById('btn-music');
+        if (mBtn) mBtn.textContent = window.audio.muted ? '🔇' : '🔊';
+        applyAudioMixer();
+      }
+    });
+  }
+
+  const resetSettingsBtn = document.getElementById('btn-reset-settings');
+  if (resetSettingsBtn) {
+    resetSettingsBtn.addEventListener('click', () => {
+      askConfirm('🔄 Restaurar Ajustes', '¿Regresar gráficos, cámara, audio y accesibilidad a sus valores iniciales?', () => {
+        settings = Object.assign({}, DEFAULT_SETTINGS);
+        saveSettings();
+        applySettings();
+      });
+    });
+  }
+
+  document.querySelectorAll('#power-cooldowns-bar [data-simkey]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.getAttribute('data-simkey');
+      window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }));
+    });
+  });
+
+  applySettings();
+
+  function pushActivityFeed(text, type) {
+    const feed = document.getElementById('mini-activity-feed');
+    if (!feed || !text) return;
+    const clean = String(text).trim();
+    if (!clean) return;
+    const last = feed.firstElementChild;
+    if (last && last.dataset.raw === clean) return;
+
+    const item = document.createElement('div');
+    item.className = 'activity-entry' + (type ? ` type-${type}` : '');
+    item.dataset.raw = clean;
+    item.textContent = clean.length > 74 ? clean.slice(0, 71) + '...' : clean;
+    feed.prepend(item);
+    while (feed.children.length > 3) feed.removeChild(feed.lastElementChild);
+  }
+  window.pushActivityFeed = pushActivityFeed;
+
+  const toastEl = document.getElementById('toast');
+  if (toastEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(() => {
+      if (toastEl.classList.contains('show')) {
+        const txt = toastEl.textContent || '';
+        let tp = '';
+        if (/jefe|fase|boss|hulk|calaca|fer|ovni|electro|topo/i.test(txt)) tp = 'boss';
+        else if (/\$|dinero|ganaste|venta|tienda/i.test(txt)) tp = 'money';
+        else if (/poder|rayo|crono|infernal|kameja|genkidama|escudo/i.test(txt)) tp = 'power';
+        pushActivityFeed(txt, tp);
+      }
+    }).observe(toastEl, { attributes: true, childList: true, characterData: true, subtree: true });
+  }
+
+  const CONTEXT_COPY = {
+    foot: { tag: 'A PIE', txt: 'WASD Mover • Ctrl Cámara • Shift Esquivar • Click/F Golpear • Tab Fijar • E Interactuar • L Celular' },
+    car: { tag: 'AUTO V8', txt: 'WASD Conducir • Shift Nitro • Espacio Derrape • Click/F Torretas • Q EMP • R Re-centrar • E Bajar' },
+    skate: { tag: 'SKATE', txt: 'WASD Rodar • Espacio Ollie • F/Espacio x2 Truco • Shift Manual • K Bajar' },
+    boss: { tag: 'JEFE', txt: 'Tab Fijar • Shift Esquive Perfecto • Q Crítico QTE • 1–5 Armas • X/V/Z/Y/N/M/U/O/I Poderes' },
+    dialogue: { tag: 'DIÁLOGO', txt: 'Click o 1–4 Elegir Respuesta • E / Click Texto Avanzar' }
+  };
+
+  function setContextMode(mode) {
+    if (!CONTEXT_COPY[mode] || mode === currentContextMode) return;
+    currentContextMode = mode;
+    const tagEl = document.getElementById('ctx-mode-tag');
+    const txtEl = document.getElementById('ctx-controls-txt');
+    if (tagEl) tagEl.textContent = CONTEXT_COPY[mode].tag;
+    if (txtEl) txtEl.textContent = CONTEXT_COPY[mode].txt;
+  }
+
+  function triggerHitMarker(isCrit) {
+    const el = document.getElementById('hit-marker');
+    if (!el) return;
+    el.classList.toggle('crit', !!isCrit);
+    el.classList.add('hit');
+    clearTimeout(hitMarkerTimeout);
+    hitMarkerTimeout = setTimeout(() => el.classList.remove('hit', 'crit'), 140);
+  }
+
+  function triggerPerfectDodge() {
+    const el = document.getElementById('perfect-dodge-banner');
+    if (!el) return;
+    el.classList.add('show');
+    clearTimeout(dodgeBannerTimeout);
+    dodgeBannerTimeout = setTimeout(() => el.classList.remove('show'), 780);
+  }
+
+  function triggerNearMiss() {
+    if (settings.reduceFlash) return;
+    const el = document.getElementById('near-miss-flash');
+    if (!el) return;
+    el.classList.add('active');
+    clearTimeout(nearMissTimeout);
+    nearMissTimeout = setTimeout(() => el.classList.remove('active'), 210);
+  }
+
+  function triggerDamageDir(side) {
+    const map = { top: 'dmg-arc-top', right: 'dmg-arc-right', bottom: 'dmg-arc-bottom', left: 'dmg-arc-left' };
+    const id = map[side] || map.bottom;
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('active');
+    clearTimeout(dmgArcTimeouts[id]);
+    dmgArcTimeouts[id] = setTimeout(() => el.classList.remove('active'), 360);
+  }
+
+  function spawnRewardBurst(text) {
+    const stack = document.getElementById('reward-burst-stack');
+    if (!stack || !text) return;
+    const pill = document.createElement('div');
+    pill.className = 'reward-burst-pill';
+    pill.textContent = text;
+    stack.appendChild(pill);
+    while (stack.children.length > 3) stack.removeChild(stack.firstElementChild);
+    setTimeout(() => pill.remove(), 2450);
+  }
+
+  function setBossMeta(icon, title) {
+    const iEl = document.getElementById('boss-icon-badge');
+    const tEl = document.getElementById('boss-title');
+    if (iEl && icon) iEl.textContent = icon;
+    if (tEl && title) tEl.textContent = title;
+  }
+
+  function setBossPhase(current, total) {
+    const wrap = document.getElementById('boss-phase-pips');
+    if (!wrap) return;
+    const count = Math.max(1, Math.min(6, total || 4));
+    let html = '';
+    for (let i = 1; i <= count; i++) {
+      const cls = i < current ? 'broken' : (i === current ? 'active' : '');
+      html += `<span class="boss-phase-pip ${cls}"></span>`;
+    }
+    wrap.innerHTML = html;
+  }
+
+  function setBossStagger(pct, isBroken, label) {
+    const fill = document.getElementById('boss-stagger-fill');
+    const txt = document.getElementById('boss-stagger-txt');
+    if (fill) {
+      fill.style.width = `${Math.max(0, Math.min(100, pct || 0))}%`;
+      fill.classList.toggle('broken', !!isBroken);
+    }
+    if (txt) txt.textContent = label || (isBroken ? '¡ROTA!' : 'POSTURA');
+  }
+
+  function setBossTelegraph(text, isBlueRule) {
+    const el = document.getElementById('boss-telegraph-alert');
+    if (!el) return;
+    if (!text) {
+      el.classList.remove('show', 'blue-rule');
+      return;
+    }
+    el.textContent = text;
+    el.classList.toggle('blue-rule', !!isBlueRule);
+    el.classList.add('show');
+  }
+
+  function syncPowerCooldowns() {
+    if (typeof window.state === 'undefined') return;
+    const specs = [
+      { key: 'KeyX', unlocked: !!state.superPower, cd: 0, max: 1 },
+      { key: 'KeyV', unlocked: !!state.hellAura, cd: 0, max: 1 },
+      { key: 'KeyZ', unlocked: !!state.chronoUnlocked, cd: state.chronoTimer || 0, max: 6.5 },
+      { key: 'KeyY', unlocked: !!state.gammaPower, cd: state.gammaCD || 0, max: 8.5 },
+      { key: 'KeyN', unlocked: !!state.shieldPower, cd: state.shieldCD || 0, max: 14.0 },
+      { key: 'KeyM', unlocked: !!state.chainPower, cd: state.chainCD || 0, max: 7.5 },
+      { key: 'KeyU', unlocked: !!state.boneBlasterPower, cd: state.boneBlasterCD || 0, max: 7.5 },
+      { key: 'KeyO', unlocked: !!state.kamejaOwned, cd: 0, max: 1 },
+      { key: 'KeyI', unlocked: !!state.genkidamaOwned, cd: 0, max: 1 },
+      { key: 'KeyK', unlocked: !!state.skateboardOwned, cd: 0, max: 1 }
+    ];
+
+    specs.forEach(sp => {
+      const btn = document.querySelector(`#power-cooldowns-bar [data-simkey="${sp.key}"]`);
+      if (!btn) return;
+      btn.classList.toggle('locked-power', !sp.unlocked);
+      const isCooling = sp.unlocked && sp.cd > 0.05;
+      btn.classList.toggle('cooling', isCooling);
+      const mask = btn.querySelector('.pcd-mask');
+      const sec = btn.querySelector('.pcd-sec');
+      if (mask) mask.style.transform = `scaleY(${isCooling ? Math.min(1, sp.cd / sp.max) : 0})`;
+      if (sec) sec.textContent = isCooling ? `${sp.cd.toFixed(sp.cd < 3 ? 1 : 0)}` : '';
+    });
+  }
+
+  function syncVehicleHUD() {
+    if (typeof window.state === 'undefined' || !state.inCar || typeof window.playerCar === 'undefined' || !window.playerCar) return;
+    const kmh = Math.round(Math.abs(playerCar.speed || 0) * 4.5);
+    const gearEl = document.getElementById('car-gear-badge');
+    if (gearEl) {
+      gearEl.textContent = (playerCar.speed || 0) < -1 ? 'R' : (kmh < 4 ? 'N' : (kmh < 40 ? '1' : (kmh < 80 ? '2' : (kmh < 120 ? '3' : '4'))));
+    }
+    const hpFill = document.getElementById('car-hp-hud-fill');
+    const hpVal = document.getElementById('car-hp-hud-val');
+    if (hpFill) hpFill.style.width = `${Math.max(0, Math.min(100, state.carHp || 100))}%`;
+    if (hpVal) hpVal.textContent = `Chasis ${Math.round(state.carHp || 100)}%`;
+
+    const empEl = document.getElementById('car-emp-status');
+    if (empEl) {
+      const cd = state.carEmpCD || 0;
+      empEl.textContent = cd > 0.1 ? `⚡ EMP: ${cd.toFixed(1)}s` : '⚡ EMP: LISTO [Q]';
+    }
+  }
+
+  function syncThemeClasses() {
+    const body = document.body;
+    const activeSw = document.querySelector('[data-switch].active');
+    if (activeSw) {
+      const idx = activeSw.getAttribute('data-switch');
+      body.classList.toggle('char-jesus', idx === '0');
+      body.classList.toggle('char-alonso', idx === '1');
+      body.classList.toggle('char-frank', idx === '2');
+      body.classList.toggle('char-rudolf', idx === '3');
+    }
+
+    const wBtn = document.getElementById('btn-weather');
+    if (wBtn) {
+      const wt = (wBtn.textContent || '').toLowerCase();
+      body.classList.remove('weather-day', 'weather-sunset', 'weather-night', 'weather-rain', 'weather-storm', 'weather-heatwave');
+      if (wt.includes('tormenta')) body.classList.add('weather-storm');
+      else if (wt.includes('lluvia')) body.classList.add('weather-rain');
+      else if (wt.includes('noche')) body.classList.add('weather-night');
+      else if (wt.includes('atardecer')) body.classList.add('weather-sunset');
+      else if (wt.includes('48') || wt.includes('calor')) body.classList.add('weather-heatwave');
+      else body.classList.add('weather-day');
+    }
+
+    const zoneTxt = ((document.getElementById('hud-zone') || {}).textContent || '').toLowerCase();
+    body.classList.toggle('theme-hell', zoneTxt.includes('inframundo') || zoneTxt.includes('infierno'));
+    body.classList.toggle('theme-moon', zoneTxt.includes('luna'));
+    body.classList.toggle('theme-tunnel', zoneTxt.includes('topo'));
+    body.classList.toggle('theme-centro', zoneTxt.includes('centro') || zoneTxt.includes('zaragoza'));
+
+    const bossHud = document.getElementById('boss-hud');
+    const bossActive = bossHud && bossHud.classList.contains('active');
+    const bossTitle = ((document.getElementById('boss-title') || {}).textContent || '').toLowerCase();
+    body.classList.toggle('boss-electro', bossActive && bossTitle.includes('electro'));
+    body.classList.toggle('boss-hulk', bossActive && bossTitle.includes('hulk'));
+    body.classList.toggle('boss-sans', bossActive && (bossTitle.includes('calaca') || bossTitle.includes('sans')));
+    body.classList.toggle('boss-psycho', bossActive && bossTitle.includes('psic'));
+    body.classList.toggle('boss-ovni', bossActive && bossTitle.includes('ovni'));
+
+    const camBtn = document.getElementById('btn-cam');
+    body.classList.toggle('first-person', !!(camBtn && (camBtn.textContent || '').includes('1ra')));
+
+    const hpFill = document.getElementById('hp-fill');
+    if (hpFill && hpFill.style.width) {
+      const hpPct = parseFloat(hpFill.style.width);
+      body.classList.toggle('low-hp', !isNaN(hpPct) && hpPct > 0 && hpPct <= 25);
+    }
+
+    const driving = typeof window.state !== 'undefined' && !!state.inCar;
+    body.classList.toggle('driving-mode', driving);
+
+    const dlg = document.getElementById('dialogue-box');
+    const dlgOpen = dlg && window.getComputedStyle(dlg).display !== 'none';
+    body.classList.toggle('dialogue-open', !!dlgOpen);
+
+    if (dlgOpen) setContextMode('dialogue');
+    else if (driving) setContextMode('car');
+    else if (typeof window.state !== 'undefined' && state.skateboardOn) setContextMode('skate');
+    else if (bossActive) setContextMode('boss');
+    else setContextMode('foot');
+
+    const mapTag = document.getElementById('minimap-zone-tag');
+    if (mapTag) {
+      if (zoneTxt.includes('luna')) mapTag.textContent = 'LUNA';
+      else if (zoneTxt.includes('topo')) mapTag.textContent = 'TÚNEL';
+      else if (zoneTxt.includes('inframundo')) mapTag.textContent = 'INFIERNO';
+      else mapTag.textContent = 'RADAR';
+    }
+  }
+
+  // API pública para el ÚNICO requestAnimationFrame de main.js
+  window.UIController = {
+    version: '8.0.0',
+    getSettings: () => settings,
+    openModal: openModalById,
+    closeModal: closeModalById,
+    closeAllModals,
+    askConfirm,
+    setContextMode,
+    triggerHitMarker,
+    triggerPerfectDodge,
+    triggerNearMiss,
+    triggerDamageDir,
+    spawnRewardBurst,
+    setBossMeta,
+    setBossPhase,
+    setBossStagger,
+    setBossTelegraph,
+    onPointerLook: null,
+    syncFromMainLoop: function (fpsVal) {
+      mainLoopAttached = true;
+      if (settings.fps && typeof fpsVal === 'number') {
+        const lbl = document.getElementById('perf-fps');
+        const dot = document.getElementById('perf-dot');
+        if (lbl) lbl.textContent = `${Math.round(fpsVal)} FPS`;
+        if (dot) {
+          dot.classList.remove('warn', 'low');
+          if (fpsVal < 28) dot.classList.add('low');
+          else if (fpsVal < 48) dot.classList.add('warn');
+        }
+      }
+      refreshActTrackerUI();
+      syncPowerCooldowns();
+      syncVehicleHUD();
+      syncThemeClasses();
+    }
+  };
+  window.CBTIS_V8 = { version: '8.0.0', ui: window.UIController, computeCurrentAct };
+
+  // Respaldo discreto mientras main.js aún no llama syncFromMainLoop (se apaga solo al conectarse)
+  const fallbackTimer = setInterval(() => {
+    if (mainLoopAttached) {
+      clearInterval(fallbackTimer);
+      return;
+    }
+    refreshActTrackerUI();
+    syncPowerCooldowns();
+    syncVehicleHUD();
+    syncThemeClasses();
+  }, 550);
+
+  document.querySelectorAll('.char-card').forEach(card => {
+    card.addEventListener('keydown', e => {
+      if (e.code === 'Enter' || e.code === 'Space') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
+<!-- === FIN DE INDEX.HTML — EDICIÓN UNIFICADA v8 (PARTE 1 + PARTE 2) === -->
+ 
